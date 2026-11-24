@@ -75,6 +75,13 @@ Then, for each completed sprint inside that repository:
 4. Write `docs/sprints/wNN.md`.
 5. Tag the sprint: `git tag wNN && git push --tags`.
 
+## Year 2
+
+The twelve real industrial cases in [`YEAR2_PLAN.md`](YEAR2_PLAN.md) reuse these
+same 12 repositories. Week tags continue as `w53`–`w104`; each completed case
+also receives a case tag `c01`–`c12` in its primary repository. No additional
+repositories are created for Year 2.
+
 ## Rules
 
 - **12 repositories, not 52.** A week is a tag inside an epic repository.

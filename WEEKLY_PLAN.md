@@ -213,3 +213,12 @@ If a gate is not passed, **do not** move on to the next quarter assuming "we'll 
 - **External proof**: 1–2 public Kaggle notebooks, 1 upstream PR, 1 preprint, 1 live dashboard
 - **Interview narrative**: "I built an ICME pipeline over a year, one sprint per week, and here are its validation numbers" — far stronger than "I have 52 repos".
 
+---
+
+## 8. What comes after W52
+
+Year 2 is specified in [`YEAR2_PLAN.md`](YEAR2_PLAN.md): twelve real industrial
+case studies in `W53`–`W104`, using the same 12 repositories. Weekly tags
+continue (`w53`–`w104`), and each completed case gets a `c01`–`c12` tag in its
+primary repository. Do not start Year 2 before gate G4 has passed.
+

@@ -2,6 +2,7 @@
 
 > Version 1.1 · 24 November 2026 · workspace: `D:/Github/Metallurgy Project`
 > Goal: a portfolio that **proves** data science, machine learning, numerical modelling, and modern Fortran/CFD capabilities in metallurgy — not just a collection of notebooks.
+> **Year 2:** twelve real industrial case studies (`W53`–`W104`) are specified in [`YEAR2_PLAN.md`](YEAR2_PLAN.md); they reuse the same 12 repositories.
 
 ---
 

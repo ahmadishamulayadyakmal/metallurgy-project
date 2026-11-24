@@ -55,6 +55,7 @@ not library-call depth alone.
 | [`REPOSITORIES.md`](REPOSITORIES.md) | 12 future GitHub repositories: folder, repo name, sprints, dependencies, push checklist |
 | [`GRAND_PLAN.md`](GRAND_PLAN.md) | Design: 4 pillars, 12 epics, data sources, repo standards, V&V, risks |
 | [`WEEKLY_PLAN.md`](WEEKLY_PLAN.md) | 52 sprints, sprint contract, slip rules, gates |
+| [`YEAR2_PLAN.md`](YEAR2_PLAN.md) | Year 2: 12 real industrial cases (`W53`–`W104`), evidence levels, references |
 | [`portfolio-grand-plan.html`](portfolio-grand-plan.html) | One-page visual dashboard (light theme, print to PDF) |
 | [`e01-infra-toolchain/README.md`](e01-infra-toolchain/README.md) | The only implemented repository so far — quick start included |
 
@@ -78,6 +79,17 @@ not library-call depth alone.
 Only **E01 (infra & toolchain)** has code: the `metalkit` Python package, the
 `libthermo` Fortran package, CI configuration, and sprint notes W01–W04.
 Everything else is a prepared folder awaiting its first sprint.
+
+## Year 2 outlook
+
+[`YEAR2_PLAN.md`](YEAR2_PLAN.md) defines the twelve months after W52: real
+industrial cases (BOF endpoint control, blast-furnace silicon, EAF slag foaming,
+continuous-casting inclusions, a 231 t ingot, quench distortion and cracking,
+LPBF keyhole and defect detection, steel surface defects, fatigue of NIMS steels,
+and hydrogen-assisted pipeline fatigue). Each case is evidence-labelled:
+**A** = public data with our own numbers, **B** = plant numbers from literature
+that we do not claim to have reproduced. Year 2 uses the **same 12 repositories**;
+no new repository set is created.
 
 ## Environment and data
 

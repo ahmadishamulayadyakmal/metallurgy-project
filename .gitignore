@@ -1,5 +1,6 @@
-# Each numbered folder is a FUTURE GitHub repository. Root Git only tracks
-# workspace-level planning documents; subrepos are initialised when pushed.
+# The workspace root is published on GitHub as a single planning repository.
+# Each numbered folder is a FUTURE, SEPARATE GitHub repository. Root Git only
+# tracks workspace-level planning documents; subrepos are initialised when pushed.
 /e01-infra-toolchain/
 /e02-data-lake-quality-gate/
 /e03-fortran-solver-core/

@@ -105,6 +105,10 @@ git commit -m "Initial import: Cxx · Wxx–Wyy"
 git push -u origin main
 ```
 
+The workspace root follows the same pattern once, on branch `main`, and is
+pushed with `git push -u origin main && git push --tags`; it carries tags
+`w01`–`w04` and no case code.
+
 Then, for each completed sprint inside that repository:
 
 1. Merge one PR titled with the sprint title.
@@ -128,11 +132,14 @@ repositories are created.
   levels and the B-level disclaimer are mandatory (`CASES.md` §1).
 - **Every repository cites journals.** Minimum 3 entries, each with an explicit
   statement of which number or law it validates.
-- The workspace root keeps `CASES.md`, `JOURNALS.md`, `GRAND_PLAN.md`,
-  `WEEKLY_PLAN.md`, `YEAR2_PLAN.md`, `portfolio-grand-plan.html` and this file.
-  Those are planning artefacts, not a GitHub repository.
-- Root Git history is preserved, including tags `w01`–`w04`. The 12 repository
-  folders are ignored by root Git and intentionally not initialised yet.
+- The workspace root is published on GitHub as a **single planning repository**.
+  It keeps `CASES.md`, `JOURNALS.md`, `GRAND_PLAN.md`, `WEEKLY_PLAN.md`,
+  `YEAR2_PLAN.md`, `portfolio-grand-plan.html`, `README.md` and this file —
+  planning artefacts only, no case code.
+- Root Git history is preserved and pushed to `main`, including tags
+  `w01`–`w04`. The 12 repository folders are ignored by root Git and
+  intentionally not initialised yet; each is published separately using the
+  push checklist above.
 - Do not commit API keys, raw downloaded datasets, publisher PDFs, or manually
   edited figures.
 - Every number in a report needs provenance: dataset/checksum, journal DOI, or

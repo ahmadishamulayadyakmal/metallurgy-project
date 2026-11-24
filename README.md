@@ -6,6 +6,9 @@ Fortran CFD, numerical modelling and reproducible scientific computing.
 
 > **Language:** all portfolio artefacts are written in **English**.
 > **Version:** 2.0 · case-driven revision · 24 November 2026.
+> **This repository:** the workspace root is published on GitHub as a single
+> **planning repository** — planning documents plus root Git history only. The
+> 12 case repositories are separate; see [`REPOSITORIES.md`](REPOSITORIES.md).
 
 ## What this portfolio is
 
@@ -64,9 +67,10 @@ Review / slip weeks: W13, W26, W39, W52 (and W65, W78, W91, W104 in Year 2).
 
 ## How this folder is organised
 
-This directory is the **workspace**, not a single GitHub repository. Each
-numbered folder is one **future GitHub repository**, prepared but not
-initialised:
+This directory is the **workspace root** and is itself published on GitHub as a
+single **planning repository**. It holds only the planning documents and the
+root Git history. Each numbered folder is one **future GitHub repository**,
+prepared but not initialised:
 
 ```
 D:/Github/Metallurgy Project/
@@ -83,8 +87,9 @@ D:/Github/Metallurgy Project/
 
 Each repository folder has its own `README.md` (with a mandatory
 `## Journal references` section), `LICENSE`, `CITATION.cff`, `CHANGELOG.md` and
-`.gitignore`. Root Git history, including tags `w01`–`w04`, is preserved; the 12
-future repository folders are ignored by root Git.
+`.gitignore`. Root Git history, including tags `w01`–`w04`, is preserved and
+pushed to `main`; the 12 future repository folders are ignored by root Git and
+are published separately as their own repositories.
 
 ## Tool stack actually exercised
 
@@ -116,7 +121,7 @@ Only **C01 / E01 (infra & toolchain)** has code: the `metalkit` Python package,
 the `libthermo` Fortran package, CI configuration and sprint notes W01–W04.
 Everything else is a prepared case specification awaiting its first sprint.
 `fpm test`, the Docker build and CI have not run locally — no `gfortran`, `fpm`
-or Docker on this Windows host, and no remote exists yet.
+or Docker on this Windows host.
 
 ## Environment and data
 

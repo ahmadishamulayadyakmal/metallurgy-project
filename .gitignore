@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Conda / pixi
+.pixi/
+envs/
+
+# DVC-managed data (raw files live in DVC remote, not Git)
+data/raw/*
+!data/raw/.gitkeep
+*.dvc/cache/
+.dvc/tmp/
+
+# Generated outputs — regenerate with `just figures`
+figures/*.png
+figures/*.svg
+docs/site/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local assistant state (not part of the portfolio deliverable)
+.workbuddy/

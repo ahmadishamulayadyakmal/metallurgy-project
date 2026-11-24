@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Plan v1.1 · 52 Weekly Sprints · Computational Metallurgy</title>
+<style>
+  :root{
+    --bg:#f6f7f9;--surface:#ffffff;--surface-2:#f0f2f5;--line:#dfe3e9;
+    --ink:#1b2430;--ink-2:#4d5a6a;--ink-3:#7b8794;
+    --steel:#2f5d7c;--steel-soft:#e8f1f7;
+    --copper:#b5652c;--copper-soft:#fbefe4;
+    --teal:#2f7a6a;--teal-soft:#e6f3ef;
+    --plum:#6b4f86;--plum-soft:#f0eaf6;
+    --gold:#a8821f;--gold-soft:#f8f1dd;
+    --red:#b3403f;--red-soft:#f9ecec;
+    --radius:12px;--shadow:0 1px 2px rgba(20,35,50,.05),0 6px 20px rgba(20,35,50,.05);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI",Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    font-size:14px;line-height:1.6}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px 80px}
+  a{color:var(--steel);text-decoration:none}a:hover{text-decoration:underline}
+
+  header{background:#20394c;color:#fff;padding:42px 0 36px;margin-bottom:34px;border-bottom:4px solid var(--copper)}
+  header .wrap{padding-bottom:0}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#a9c8dc;font-weight:600}
+  h1{font-size:31px;line-height:1.25;margin:12px 0 10px;font-weight:700;letter-spacing:-.02em}
+  .sub{font-size:15px;color:#d5e5f0;max-width:790px;margin:0}
+  .meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+  .meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+    padding:5px 11px;border-radius:20px;font-size:11.5px;color:#eaf4fa}
+
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:-56px 0 38px;position:relative;z-index:2}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:17px 16px;box-shadow:var(--shadow)}
+  .kpi b{display:block;font-size:25px;line-height:1.1;color:var(--steel);letter-spacing:-.03em}
+  .kpi small{display:block;color:var(--ink-3);font-size:11.5px;margin-top:5px}
+
+  section{margin-bottom:44px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .sec-num{font-size:11px;font-weight:700;color:var(--copper);letter-spacing:.12em}
+  h2{font-size:20px;margin:0;letter-spacing:-.01em}
+  .sec-note{margin-left:auto;color:var(--ink-3);font-size:12px}
+  h3{font-size:14px;margin:0 0 8px}
+
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .pillar{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);border-top:3px solid var(--c)}
+  .pillar .tag{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--c);text-transform:uppercase}
+  .pillar h3{margin:9px 0 8px;font-size:15px}
+  .pillar p{color:var(--ink-2);font-size:12.5px;margin:0 0 12px}
+  .pillar ul{margin:0;padding-left:16px;color:var(--ink-2);font-size:12px}
+  .pillar li{margin-bottom:3px}
+  .pillar .bar{height:4px;border-radius:3px;background:var(--cs);margin-top:14px}
+
+  .flow{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);overflow-x:auto}
+  .chain{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;min-width:740px}
+  .node{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--surface-2)}
+  .node .lbl{font-size:10px;letter-spacing:.14em;font-weight:700;color:var(--ink-3);text-transform:uppercase}
+  .node h4{margin:6px 0;font-size:14px;color:var(--steel)}
+  .node p{font-size:11.5px;color:var(--ink-2);margin:0 0 8px}
+  .node .tool{font-size:10.5px;background:#fff;border:1px solid var(--line);padding:4px 7px;border-radius:5px;display:inline-block;color:var(--ink-2)}
+  .caption{font-size:12px;color:var(--ink-3);margin-top:14px}
+
+  .qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .qcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+  .qhead{padding:13px 14px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+  .qhead .qn{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--qc);text-transform:uppercase}
+  .qhead b{display:block;font-size:14px;margin-top:3px;color:var(--ink)}
+  .qhead small{display:block;font-size:11px;color:var(--ink-3);margin-top:2px}
+  .qlist{padding:9px 10px;display:flex;flex-direction:column;gap:3px;flex:1}
+  .wk{display:grid;grid-template-columns:39px 1fr;gap:8px;align-items:center;
+    padding:4px 6px;border-radius:5px;border-left:3px solid var(--tc);background:#fbfcfd}
+  .wk:hover{background:var(--surface-2)}
+  .wk .wn{font-size:10.5px;font-weight:700;color:var(--tc);letter-spacing:.02em}
+  .wk .wt{font-size:11.5px;color:var(--ink-2);line-height:1.3}
+  .wk.gate{background:var(--red-soft);border-left-color:var(--red)}
+  .wk.gate .wn{color:var(--red)}
+  .wk.gate .wt{color:#7d2f2e;font-weight:600}
+  .qa{padding:8px 14px 12px;font-size:11px;color:var(--ink-3);border-top:1px dashed var(--line)}
+
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;color:var(--ink-3);margin-top:12px}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+
+  .tbl-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
+  table{border-collapse:collapse;width:100%;min-width:880px;font-size:12.5px}
+  th{background:var(--surface-2);color:var(--ink-2);text-align:left;font-weight:600;
+    font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:11px 12px;border-bottom:1px solid var(--line)}
+  td{padding:10px 12px;border-bottom:1px solid #eef1f4;vertical-align:top;color:var(--ink-2)}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:#fafbfc}
+  td.code{font-weight:700;color:var(--steel);white-space:nowrap}
+  td.title{color:var(--ink);font-weight:600}
+  .chip{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:600;white-space:nowrap}
+  .tA{background:var(--steel-soft);color:var(--steel)}
+  .tB{background:var(--plum-soft);color:var(--plum)}
+  .tC{background:var(--copper-soft);color:var(--copper)}
+  .tD{background:var(--teal-soft);color:var(--teal)}
+  .tier{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;font-size:11px;font-weight:700}
+  .f{background:var(--teal-soft);color:var(--teal)}
+  .c{background:var(--gold-soft);color:var(--gold)}
+  .s{background:var(--red-soft);color:var(--red)}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .card ul{margin:0;padding-left:17px;font-size:12.5px;color:var(--ink-2)}
+  .card li{margin-bottom:6px}
+  .card p{font-size:12.5px;color:var(--ink-2);margin:0 0 10px}
+  .check{list-style:none;padding-left:0 !important}
+  .check li{position:relative;padding-left:22px}
+  .check li:before{content:"";position:absolute;left:0;top:6px;width:11px;height:11px;
+    border:1.5px solid var(--teal);border-radius:3px}
+
+  .stack{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .sc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:15px;box-shadow:var(--shadow)}
+  .sc h4{margin:0 0 10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--steel)}
+  .pills{display:flex;flex-wrap:wrap;gap:6px}
+  .pills span{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:11px;color:var(--ink-2)}
+  .pills span.hl{background:var(--copper-soft);border-color:#e9c9a8;color:var(--copper);font-weight:600}
+
+  .refs{font-size:12px;color:var(--ink-2)}
+  .refs .r{display:flex;gap:9px;padding:7px 0;border-bottom:1px solid #eef1f4}
+  .refs .r:last-child{border-bottom:none}
+  .refs .id{font-weight:700;color:var(--copper);min-width:32px;font-size:11px}
+
+  .risk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .rk{border-left:3px solid var(--red);background:#fdf6f5;padding:10px 12px;border-radius:0 8px 8px 0;font-size:12px}
+  .rk b{display:block;color:var(--ink);margin-bottom:3px}
+  .rk span{color:var(--ink-2)}
+
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .st{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:12px 10px;box-shadow:var(--shadow)}
+  .st .d{font-size:10px;font-weight:700;color:var(--copper);letter-spacing:.1em;text-transform:uppercase}
+  .st p{font-size:11px;color:var(--ink-2);margin:6px 0 0}
+
+  .callout{background:linear-gradient(100deg,var(--steel-soft),#eef6f8);border:1px solid #cfe2ec;
+    border-left:4px solid var(--steel);border-radius:10px;padding:16px 18px;font-size:13px;color:var(--ink-2)}
+  .callout b{color:var(--steel)}
+
+  footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:11.5px;color:var(--ink-3);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  @media(max-width:1000px){
+    .qgrid{grid-template-columns:1fr 1fr}
+    .pillars,.stack{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:760px){
+    .kpis{grid-template-columns:repeat(2,1fr);margin-top:-20px}
+    .two,.risk,.steps{grid-template-columns:1fr}
+    h1{font-size:26px}
+  }
+  @media(max-width:560px){.qgrid,.pillars,.stack{grid-template-columns:1fr}}
+  @media print{
+    body{background:#fff}
+    header{background:#20394c !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .kpi,.pillar,.card,.tbl-wrap,.flow,.sc,.st,.qcard{box-shadow:none}
+    section{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Portfolio Blueprint · v1.1 · weekly cadence</div>
+    <h1>Computational Metallurgy &amp; Materials Informatics</h1>
+    <p class="sub">52 sprints, 1 year, 1 deliverable per week. These small sprints build 12 epics: open metal data → ML → modern Fortran CFD solver → ICME alloy design, all reproducible and validated in journals.</p>
+    <div class="meta">
+      <span>52 weekly sprints</span><span>12 epics</span><span>4 quarterly gates</span>
+      <span>~31 journal references</span><span>8+ open data sources</span><span>10–12 hours/week</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="kpis">
+    <div class="kpi"><b>52</b><small>Sprints, tags w01–w52</small></div>
+    <div class="kpi"><b>12</b><small>Epics (Foundation / Core / Flagship)</small></div>
+    <div class="kpi"><b>4</b><small>Quarterly gates + buffer</small></div>
+    <div class="kpi"><b>6</b><small>DoD criteria per sprint</small></div>
+    <div class="kpi"><b>5</b><small>Required V&amp;V reports</small></div>
+  </div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>Four competency pillars</h2>
+      <span class="sec-note">the portfolio's value lies at the intersection of the pillars</span></div>
+    <div class="pillars">
+      <div class="pillar" style="--c:var(--steel);--cs:var(--steel-soft)">
+        <div class="tag">Pillar A</div><h3>Data &amp; Informatics</h3>
+        <p>"Where does the data come from, and can it be used?"</p>
+        <ul><li>Kaggle, UCI, NEU-DET</li><li>Materials Project, AFLOW, OQMD</li><li>MatBench, NIMS MatNavi</li><li>NIST AM-Bench · pycalphad</li></ul>
+        <div class="bar"></div></div>
+      <div class="pillar" style="--c:var(--plum);--cs:var(--plum-soft)">
+        <div class="tag">Pillar B</div><h3>Machine Learning &amp; AI</h3>
+        <p>"Can it predict — and can it be trusted?"</p>
+        <ul><li>XGBoost, GNN, U-Net</li><li>SHAP &amp; interpretability</li><li>Conformal / UQ</li><li>Surrogate &amp; inverse design</li></ul>
+        <div class="bar"></div></div>
+      <div class="pillar" style="--c:var(--copper);--cs:var(--copper-soft)">
+        <div class="tag">Pillar C</div><h3>Numerical Modelling &amp; HPC</h3>
+        <p>"Can we simulate from equations, not just data?"</p>
+        <ul><li>Modern Fortran + fpm</li><li>FVM, SIMPLE, enthalpy-porosity</li><li>MPI / OpenMP · HDF5</li><li>OpenFOAM, FEniCSx, PRISMS-PF</li></ul>
+        <div class="bar"></div></div>
+      <div class="pillar" style="--c:var(--teal);--cs:var(--teal-soft)">
+        <div class="tag">Pillar D</div><h3>Reproducible Engineering</h3>
+        <p>"Can someone else repeat it next week?"</p>
+        <ul><li>DVC, Docker, GitHub Actions</li><li>MMS, GCI, error bar</li><li>pytest + pFUnit</li><li>CITATION.cff, Zenodo DOI</li></ul>
+        <div class="bar"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>Common thread: the P–S–P–P chain</h2>
+      <span class="sec-note">ICME framework · Olson, Science 1997</span></div>
+    <div class="flow">
+      <div class="chain">
+        <div class="node"><div class="lbl">Processing</div><h4>Process &amp; composition</h4>
+          <p>Alloy composition, T–t curves, cooling rate, laser power.</p><span class="tool">pycalphad · Fortran CFD</span></div>
+        <div class="node"><div class="lbl">Structure</div><h4>Microstructure</h4>
+          <p>Phase fractions, grain size, dendrites, segregation, porosity.</p><span class="tool">PRISMS-PF · FEniCSx</span></div>
+        <div class="node"><div class="lbl">Properties</div><h4>Material properties</h4>
+          <p>Yield / tensile strength, hardness, fatigue strength.</p><span class="tool">matminer · XGBoost · GNN</span></div>
+        <div class="node"><div class="lbl">Performance</div><h4>In-service performance</h4>
+          <p>Fatigue life, corrosion, reliability, domain limits.</p><span class="tool">conformal · Weibull</span></div>
+      </div>
+      <p class="caption">Every sprint must state its position in this chain. That is what makes the 52 sprints read as one research effort, not 52 isolated tasks.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>52 sprints, 4 quarters</h2>
+      <span class="sec-note">1 week = 1 completed deliverable + wNN tag</span></div>
+    <div class="qgrid">
+
+      <div class="qcard" style="--qc:var(--teal)">
+        <div class="qhead"><div class="qn">Q1 · W01–W13</div><b>Foundation</b><small>"can build, can measure"</small></div>
+        <div class="qlist">
+          <div class="wk" style="--tc:var(--teal)"><span class="wn">W01</span><span class="wt">Repo skeleton + README + license</span></div>
+          <div class="wk" style="--tc:var(--teal)"><span class="wn">W02</span><span class="wt">Environment, Docker, CI hello-world</span></div>
+          <div class="wk" style="--tc:var(--copper)"><span class="wn">W03</span><span class="wt">libthermo: fpm + unit test + CI 2 OS</span></div>
+          <div class="wk" style="--tc:var(--teal)"><span class="wn">W04</span><span class="wt">metalkit: pyproject + CLI + pytest</span></div>
+          <div class="wk" style="--tc:var(--steel)"><span class="wn">W05</span><span class="wt">Ingest UCI + schema pandera</span></div>
+          <div class="wk" style="--tc:var(--steel)"><span class="wn">W06</span><span class="wt">MatBench steels + NIMS 360 + checksum</span></div>
+          <div class="wk" style="--tc:var(--steel)"><span class="wn">W07</span><span class="wt">pint: wt%↔at%, Sigma=100, 15 tests</span></div>
+          <div class="wk" style="--tc:var(--steel)"><span class="wn">W08</span><span class="wt">Quality report CLI → E02 complete</span></div>
+          <div class="wk" style="--tc:var(--copper)"><span class="wn">W09</span><span class="wt">Mesh module 2D + ghost cells</span></div>
+          <div class="wk" style="--tc:var(--copper)"><span class="wn">W10</span><span class="wt">FVM diffusion + MMS order test</span></div>
+          <div class="wk" style="--tc:var(--copper)"><span class="wn">W11</span><span class="wt">Implicit transient + Stefan verification</span></div>
+          <div class="wk" style="--tc:var(--copper)"><span class="wn">W12</span><span class="wt">Enthalpy-porosity 1D + front position</span></div>
+          <div class="wk gate"><span class="wn">W13</span><span class="wt">Review Q1 · gate G1 · tag v0.2</span></div>
+        </div>
+        <div class="qa">G1: build on 2 OS · 20 validation rules · MMS + Stefan passed</div>
+      </div>
+
+      <div class="qcard" style="--qc:var(--plum)">
+        <div class="qhead"><div class="qn">Q2 · W14–W26</div><b>ML core</b><small>"honest predictions"</small></div>
+        <div class="qlist">
+          <div class="wk" style="--tc:var(--plum)"><span class="wn">W14</span><span class="wt">MatBench harness + official split + MLflow</span></div>
+          <div class="wk" style="--tc:var(--plum)"><span class="wn">W15</span><span class="wt">Magpie features → RF / XGBoost</span></div>
+          <div class="wk" style="--tc:var(--plum)"><span class="wn">W16</span><span class="wt">Structure features + GNN (matgl)</span></div>
+          <div class="wk" style="--tc:var(--plum)"><span class="wn">W17</span><span class="wt">Report "when GNN wins" → E04</span></div>
+          <div class="wk" style="--tc:var(--steel)"><span class="wn">W18</span><span class="wt">pycalphad: TDB, phase fractions vs T</span></div>
+          <div class="wk" style="--tc:var(--steel)"><span class="wn">W19</span><span class="wt">CALPHAD feature generator</span></div>
+          <div class="wk" style="--tc:var(--plum)"><span class="wn">W20</span><span class="wt">P2 dataset + 3-level ablation</span></div>
+          <div class="wk" style="--tc:var(--plum)"><span class="wn">W21</span><span class="wt">Model P2 + conformal + monotonic check</span></div>
+          <div class="wk" style="--tc:var(--plum)"><span class="wn">W22</span><span class="wt">Fatigue: Weibull + interval calibration</span></div>
+          <div class="wk" style="--tc:var(--plum)"><span class="wn">W23</span><span class="wt">Severstal: RLE decoder + U-Net baseline</span></div>
+          <div class="wk" style="--tc:var(--plum)"><span class="wn">W24</span><span class="wt">Training + per-class Dice + imbalance</span></div>
+          <div class="wk" style="--tc:var(--plum)"><span class="wn">W25</span><span class="wt">ONNX + Streamlit + Kaggle notebook</span></div>
+          <div class="wk gate"><span class="wn">W26</span><span class="wt">Review Q2 · gate G2 · 3 model cards</span></div>
+        </div>
+        <div class="qa">G2: 2 benchmark tables · 3 model cards + intervals · public notebook</div>
+      </div>
+
+      <div class="qcard" style="--qc:var(--copper)">
+        <div class="qhead"><div class="qn">Q3 · W27–W39</div><b>CFD &amp; microstructure</b><small>"verified physics"</small></div>
+        <div class="qlist">
+          <div class="wk" style="--tc:var(--copper)"><span class="wn">W27</span><span class="wt">2D convection–diffusion: upwind + QUICK</span></div>
+          <div class="wk" style="--tc:var(--copper)"><span class="wn">W28</span><span class="wt">SIMPLE + lid-driven cavity (Ghia)</span></div>
+          <div class="wk" style="--tc:var(--copper)"><span class="wn">W29</span><span class="wt">Natural convection (de Vahl Davis)</span></div>
+          <div class="wk" style="--tc:var(--copper)"><span class="wn">W30</span><span class="wt">Reproduction of Voller &amp; Prakash benchmark</span></div>
+          <div class="wk" style="--tc:var(--copper)"><span class="wn">W31</span><span class="wt">HDF5 + pyvista + make figures → E03</span></div>
+          <div class="wk" style="--tc:var(--copper)"><span class="wn">W32</span><span class="wt">MPI halo exchange + scaling 1–32 cores</span></div>
+          <div class="wk" style="--tc:var(--copper)"><span class="wn">W33</span><span class="wt">Species transport (Bennon–Incropera)</span></div>
+          <div class="wk" style="--tc:var(--copper)"><span class="wn">W34</span><span class="wt">2D macrosegregation + centerline profile</span></div>
+          <div class="wk" style="--tc:var(--copper)"><span class="wn">W35</span><span class="wt">Cross-code vs OpenFOAM → v0.4</span></div>
+          <div class="wk" style="--tc:var(--copper)"><span class="wn">W36</span><span class="wt">Allen–Cahn grain growth + d^n = Kt</span></div>
+          <div class="wk" style="--tc:var(--copper)"><span class="wn">W37</span><span class="wt">Dendrites + anisotropy + Ivantsov check</span></div>
+          <div class="wk" style="--tc:var(--copper)"><span class="wn">W38</span><span class="wt">Coupling P7 → P8 via HDF5</span></div>
+          <div class="wk gate"><span class="wn">W39</span><span class="wt">Review Q3 · gate G3 · V&amp;V bundle</span></div>
+        </div>
+        <div class="qa">G3: 5 V&amp;V reports · V&amp;P reproduced · scaling ≥0.6 on 8 cores</div>
+      </div>
+
+      <div class="qcard" style="--qc:var(--steel)">
+        <div class="qhead"><div class="qn">Q4 · W40–W52</div><b>AM, flagship, release</b><small>"become a product"</small></div>
+        <div class="qlist">
+          <div class="wk" style="--tc:var(--copper)"><span class="wn">W40</span><span class="wt">Rosenthal verification (analytical solution)</span></div>
+          <div class="wk" style="--tc:var(--copper)"><span class="wn">W41</span><span class="wt">Marangoni + recoil pressure</span></div>
+          <div class="wk" style="--tc:var(--copper)"><span class="wn">W42</span><span class="wt">AM-Bench setup + absorptivity calibration</span></div>
+          <div class="wk" style="--tc:var(--copper)"><span class="wn">W43</span><span class="wt">AM-Bench validation + error bar → v0.5</span></div>
+          <div class="wk" style="--tc:var(--plum)"><span class="wn">W44</span><span class="wt">CFD surrogate → melt pool geometry</span></div>
+          <div class="wk" style="--tc:var(--plum)"><span class="wn">W45</span><span class="wt">Generator JMAK + Koistinen–Marburger</span></div>
+          <div class="wk" style="--tc:var(--plum)"><span class="wn">W46</span><span class="wt">Inverse design + Pareto (NSGA-II)</span></div>
+          <div class="wk" style="--tc:var(--teal)"><span class="wn">W47</span><span class="wt">Small ICME DAG (snakemake)</span></div>
+          <div class="wk" style="--tc:var(--teal)"><span class="wn">W48</span><span class="wt">ICME end-to-end + provenance manifest</span></div>
+          <div class="wk" style="--tc:var(--teal)"><span class="wn">W49</span><span class="wt">Packaging: PyPI / conda + docs</span></div>
+          <div class="wk" style="--tc:var(--teal)"><span class="wn">W50</span><span class="wt">Release v1.0.0 + Zenodo DOI + upstream PR</span></div>
+          <div class="wk" style="--tc:var(--teal)"><span class="wn">W51</span><span class="wt">Preprint + 12-page site + hero figures</span></div>
+          <div class="wk gate"><span class="wn">W52</span><span class="wt">Final · gate G4 · clean-state reproduction</span></div>
+        </div>
+        <div class="qa">G4: v1.0.0 + DOI · single-command reproduction · preprint submitted</div>
+      </div>
+
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--steel)"></i>Track A · Data</span>
+      <span><i style="background:var(--plum)"></i>Track B · ML</span>
+      <span><i style="background:var(--copper)"></i>Track C · Numerical / CFD</span>
+      <span><i style="background:var(--teal)"></i>Track D · Infra &amp; release</span>
+      <span><i style="background:var(--red)"></i>Review week / gate (doubles as buffer)</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>12 epics behind the 52 sprints</h2>
+      <span class="sec-note">F = Foundation · C = Core · S = Flagship</span></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Epic</th><th>Name</th><th>Track</th><th>Tier</th><th>Sprint</th><th>Key validation</th></tr></thead>
+        <tbody>
+          <tr><td class="code">E01</td><td class="title">Infra &amp; toolchain</td><td><span class="chip tD">D · Infra</span></td><td><span class="tier f">F</span></td><td>W01–W04</td><td>Build on 2 OS + green CI</td></tr>
+          <tr><td class="code">E02</td><td class="title">Data lake &amp; quality gate</td><td><span class="chip tA">A · Data</span></td><td><span class="tier f">F</span></td><td>W05–W08</td><td>20 validation rules + checksum + license</td></tr>
+          <tr><td class="code">E03</td><td class="title">Core Fortran solver (1D/2D)</td><td><span class="chip tC">C · Numerical</span></td><td><span class="tier f">F</span></td><td>W09–W13, W27–W31</td><td>MMS order-2 + Stefan + Voller &amp; Prakash</td></tr>
+          <tr><td class="code">E04</td><td class="title">MatBench benchmark</td><td><span class="chip tA">A · Data</span></td><td><span class="tier f">F</span></td><td>W14–W17</td><td>Official leaderboard, 5-fold split Dunn 2020</td></tr>
+          <tr><td class="code">E05</td><td class="title">CALPHAD features &amp; mechanical properties</td><td><span class="chip tB">B · ML</span></td><td><span class="tier c">C</span></td><td>W18–W21</td><td>Feature ablation + SHAP + conformal interval</td></tr>
+          <tr><td class="code">E06</td><td class="title">Fatigue UQ &amp; steel defect CV</td><td><span class="chip tB">B · ML</span></td><td><span class="tier c">C</span></td><td>W22–W25</td><td>Interval calibration + per-class Dice</td></tr>
+          <tr><td class="code">E07</td><td class="title">2D CFD &amp; macrosegregation</td><td><span class="chip tC">C · Numerical</span></td><td><span class="tier c">C</span></td><td>W32–W35</td><td>Bennon–Incropera + OpenFOAM + scaling</td></tr>
+          <tr><td class="code">E08</td><td class="title">Phase-field microstructure</td><td><span class="chip tC">C · Numerical</span></td><td><span class="tier s">S</span></td><td>W36–W38</td><td>Burke–Turnbull law + P7 coupling</td></tr>
+          <tr><td class="code">E09</td><td class="title">Melt pool LPBF &amp; AM-Bench</td><td><span class="chip tC">C · Numerical</span></td><td><span class="tier s">S</span></td><td>W40–W44</td><td>NIST AM-Bench with error bar + Rosenthal</td></tr>
+          <tr><td class="code">E10</td><td class="title">Heat treatment &amp; inverse design</td><td><span class="chip tB">B · ML</span></td><td><span class="tier c">C</span></td><td>W45–W46</td><td>Native JMAK / K–M kinetics solver</td></tr>
+          <tr><td class="code">E11</td><td class="title">ICME end-to-end</td><td><span class="chip tD">D · Integration</span></td><td><span class="tier s">S</span></td><td>W47–W48</td><td>Re-check recommendations against full physics model</td></tr>
+          <tr><td class="code">E12</td><td class="title">Release, papers, portfolio</td><td><span class="chip tD">D · Integration</span></td><td><span class="tier s">S</span></td><td>W49–W52</td><td>CI on 2 OS + DOI + third-party reproduction</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>Sprint contract &amp; slip rules</h2>
+      <span class="sec-note">if these are violated, the weekly cadence becomes an illusion</span></div>
+    <div class="two">
+      <div class="card">
+        <h3 style="color:var(--teal)">Weekly DoD — 6 requirements</h3>
+        <ul class="check">
+          <li>1 PR merged (PR title = sprint title)</li>
+          <li>Green tests: pytest and/or fpm test</li>
+          <li>1 new artifact: module, table, figure, V&amp;V report, model card</li>
+          <li>1 paragraph in the epic README (what changed, which numbers)</li>
+          <li>1 sprint note in docs/sprints/wNN.md</li>
+          <li>Tag wNN + CHANGELOG.md entry</li>
+        </ul>
+        <p style="margin-top:12px;font-size:11.5px;color:var(--ink-3)">All present = done. One missing = not done, even if the code runs.</p>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--red)">Slip rules</h3>
+        <ul>
+          <li><b>Wednesday:</b> 30% new scope? cut 30% now, don't wait until Friday.</li>
+          <li><b>Max. 1-week carry-over.</b> Two consecutive slips → use the review week as a buffer.</li>
+          <li><b>Do not</b> lower the DoD standard to catch up. A small but clean sprint is better.</li>
+          <li>More than 3 sprint slips per quarter → cut one entire epic.</li>
+          <li>Cut candidates: <b>E06 (CV / fatigue)</b> or <b>E08 (phase-field)</b>. Not E03/E07/E12.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">06</span><h2>Open-source stack</h2>
+      <span class="sec-note">Windows: WSL2 + Docker for CFD, MSYS2/oneAPI for Fortran</span></div>
+    <div class="stack">
+      <div class="sc"><h4>Python &amp; Data</h4><div class="pills"><span>numpy</span><span>scipy</span><span>pandas</span><span>xarray</span><span>polars</span><span>duckdb</span><span class="hl">pint</span><span>pandera</span><span>DVC</span></div></div>
+      <div class="sc"><h4>ML &amp; MLOps</h4><div class="pills"><span>scikit-learn</span><span>xgboost</span><span>lightgbm</span><span>pytorch</span><span>shap</span><span>optuna</span><span>mapie</span><span>pymc</span><span>MLflow</span><span>pymoo</span></div></div>
+      <div class="sc"><h4>Materials Informatics</h4><div class="pills"><span>pymatgen</span><span>matminer</span><span>matbench</span><span>matgl</span><span>ase</span><span class="hl">pycalphad</span><span>espei</span></div></div>
+      <div class="sc"><h4>Numerical &amp; CFD</h4><div class="pills"><span>OpenFOAM</span><span>FEniCSx</span><span>FiPy</span><span>MOOSE</span><span>PRISMS-PF</span><span>LAMMPS</span><span>gmsh</span><span>ParaView</span></div></div>
+      <div class="sc"><h4>Modern Fortran &amp; HPC</h4><div class="pills"><span class="hl">fpm 0.12</span><span>gfortran / ifx</span><span>stdlib</span><span>pFUnit</span><span>FORD</span><span>f2py</span><span>OpenMP</span><span>MPI</span><span>HDF5</span></div></div>
+      <div class="sc"><h4>Reproducibility</h4><div class="pills"><span>snakemake</span><span>prefect</span><span>Docker</span><span>pixi</span><span>GitHub Actions</span><span>mkdocs</span><span>CITATION.cff</span><span>Zenodo DOI</span><span>nbval</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">07</span><h2>Key journal references</h2>
+      <span class="sec-note">31 complete entries in GRAND_PLAN.md §6</span></div>
+    <div class="two">
+      <div class="card refs">
+        <div class="r"><span class="id">R01</span><div><b>Olson (1997), Science 277, 1237–1242</b> — P–S–P–P / ICME framework.</div></div>
+        <div class="r"><span class="id">R08</span><div><b>Dunn et al. (2020), npj Comput. Mater. 6, 138</b> — MatBench, 13 tasks, official split.</div></div>
+        <div class="r"><span class="id">R13</span><div><b>Otis &amp; Liu (2017), JORS 5(1), 1</b> — pycalphad, source of thermodynamics features.</div></div>
+        <div class="r"><span class="id">R16</span><div><b>Voller &amp; Prakash (1987), IJHMT 30(8), 1709</b> — enthalpy-porosity benchmark (W30).</div></div>
+        <div class="r"><span class="id">R17</span><div><b>Bennon &amp; Incropera (1987), IJHMT 30, 2161</b> — binary continuum model (W33–W34).</div></div>
+      </div>
+      <div class="card refs">
+        <div class="r"><span class="id">R22</span><div><b>DeWitt et al. (2020), npj Comput. Mater. 6, 29</b> — PRISMS-PF, matrix-free FEM + AMR.</div></div>
+        <div class="r"><span class="id">R27</span><div><b>Khairallah et al. (2016), Acta Mater. 108, 36–45</b> — LPBF melt flow &amp; pore physics.</div></div>
+        <div class="r"><span class="id">R30</span><div><b>NIST AM-Bench 2018 / 2022 / 2025</b> — uncertainty-aware ground truth (W42–W43).</div></div>
+        <div class="r"><span class="id">R09</span><div><b>Xiong, Zhang &amp; Shi (2020)</b> — 360 NIMS samples; tempering T, C, Cr, Mo.</div></div>
+        <div class="r"><span class="id">R31</span><div><b>Oberkampf &amp; Roy (2010); ASME V&amp;V 20</b> — V&amp;V terminology &amp; procedures.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">08</span><h2>V&amp;V, risks, first week</h2></div>
+    <div class="two" style="margin-bottom:16px">
+      <div class="card">
+        <h3 style="color:var(--steel)">5 required V&amp;V reports</h3>
+        <ul>
+          <li><b>Code verification</b> — MMS, order of accuracy, conservation &lt;0.5% (W10).</li>
+          <li><b>Solution verification</b> — 3 grids + Richardson / GCI (W13).</li>
+          <li><b>Validation</b> — R16 numerical, R29 analytical Rosenthal, experimental AM-Bench (W30, W40, W43).</li>
+          <li><b>ML UQ</b> — conformal interval + domain-of-validity (W21–W22).</li>
+          <li><b>Cross-code</b> — Fortran vs OpenFOAM/FEniCSx/PRISMS-PF (W35).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--red)">Weekly cadence risks</h3>
+        <div class="risk">
+          <div class="rk"><b>Sprints become demos, not research</b><span>Every sprint must have 1 reference + 1 number, not just a screenshot.</span></div>
+          <div class="rk"><b>Technical debt piles up</b><span>Tests &amp; CI are part of the weekly DoD, not "later".</span></div>
+          <div class="rk"><b>Burnout in weeks 15–20</b><span>4 review weeks = buffers; 10–12 hours, not 25.</span></div>
+          <div class="rk"><b>Scope creep</b><span>Cut 30% on Wednesday; max. 1-week carry-over.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="st"><div class="d">W01 · Day 1</div><p>git init, folder structure, narrative README, LICENSE, justfile</p></div>
+      <div class="st"><div class="d">Day 2</div><p>CITATION.cff, SOURCES.md, docs/sprints/w01.md, issue DoD</p></div>
+      <div class="st"><div class="d">Day 3</div><p>Read R01 + R16, fill in references.bib + 2 notes</p></div>
+      <div class="st"><div class="d">Day 4</div><p>docs/index.md: map of 12 epics + 52 sprints</p></div>
+      <div class="st"><div class="d">Day 5</div><p>README readable in 60 seconds, tag w01, sprint note</p></div>
+    </div>
+  </section>
+
+  <div class="callout">
+    <b>What people see after 52 weeks:</b> 52 tags, ~52 PRs, 12 epics with paper-format READMEs, 5 V&amp;V reports, 1 DOI, 1 preprint.
+    Not "52 half-finished repos" — but a single ICME pipeline with clear provenance. <b>Weekly consistency itself is already proof of competence.</b>
+  </div>
+
+  <footer>
+    <span>Grand Plan v1.1 · 24 November 2026 · D:/Github/Metallurgy Project</span>
+    <span>Details: WEEKLY_PLAN.md (52 sprints) · GRAND_PLAN.md (epic depth)</span>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -4,6 +4,31 @@
 > Goal: a portfolio that **proves** data science, machine learning, numerical modelling, and modern Fortran/CFD capabilities in metallurgy — not just a collection of notebooks.
 > **Year 2:** twelve real industrial case studies (`W53`–`W104`) are specified in [`YEAR2_PLAN.md`](YEAR2_PLAN.md); they reuse the same 12 repositories.
 
+> ## ⚠ Revision notice — v2.0 case-driven restructuring (24 November 2026)
+>
+> The portfolio has been revised so that **every project is a real industrial
+> metallurgy case from week 1**, solved with the author's tool stack, using **no
+> plant data** — only open datasets and credible peer-reviewed journals — and
+> with a mandatory `## Journal references` section in every repository README.
+>
+> - **[`CASES.md`](CASES.md)** is now authoritative for **project structure**:
+>   12 cases, one per repository, with problem, data, tools, journal references,
+>   validation, acceptance and claim boundaries.
+> - **[`JOURNALS.md`](JOURNALS.md)** is the **detailed manual journal download
+>   list** for all `R01`–`R31`, `Y2R01`–`Y2R16` and `D01`–`D08` references.
+> - This document remains authoritative for **methods, V&V and engineering
+>   standards** (§2–§6, §9–§14). Its §7 ("Design of the 12 epics") and §8
+>   (roadmap) describe the *tool-first* sequencing that the case-driven plan
+>   supersedes for structure — read them as the **methods reference** behind the
+>   cases, not as the list of projects.
+> - The evidence policy in [`CASES.md`](CASES.md) §1 (levels A/B/C, no plant
+>   data, mandatory B-level disclaimer) overrides any earlier wording that
+>   assumed access to plant measurements.
+> - [`WEEKLY_PLAN.md`](WEEKLY_PLAN.md) §3 now maps the 52 sprints onto cases
+>   C01–C12; [`YEAR2_PLAN.md`](YEAR2_PLAN.md) covers `Y2-C01`–`Y2-C12`.
+> - All 12 repository READMEs have been rewritten as case specifications with
+>   journal references.
+
 ---
 
 ## 0. Executive summary
@@ -174,6 +199,13 @@ The portfolio's value lies in the **intersections** between pillars — especial
 
 All entries below have been verified to exist. Save as `papers/references.bib` (BibTeX) and cite per project.
 
+> **v2.0 note:** the full BibTeX set (these `R01`–`R31` plus `Y2R01`–`Y2R16` and
+> `D01`–`D08`) now lives in
+> [`e12-release-paper-portfolio/papers/references.bib`](e12-release-paper-portfolio/papers/references.bib),
+> and the **manual download list with DOI links, access routes and a checklist**
+> is [`JOURNALS.md`](JOURNALS.md). Every case README carries a
+> `## Journal references` section; see [`CASES.md`](CASES.md) §8.
+
 ### 6.1 ICME & materials informatics foundations
 
 | # | Citation | Role |
@@ -235,7 +267,7 @@ All entries below have been verified to exist. Save as `papers/references.bib` (
 | R30 | NIST **AM-Bench** (2018, 2022, 2025) — measurement & challenge papers, `nist.gov/ambench` | Uncertainty-annotated ground truth + *blind challenge* |
 | R31 | Oberkampf, W.L. & Roy, C.J. (2010). *Verification and Validation in Scientific Computing*. Cambridge Univ. Press; **ASME V&V 20** (2009) | V&V reporting standard for all solvers |
 
-> **How to use:** each project README has a `## References` section with 2–4 entries from this table + an explanation of *exactly* which number/law is used for validation. Do not just list citations.
+> **How to use:** each project README has a `## Journal references` section with at least 3 entries from this table (or `Y2R`/`D` entries) + an explanation of *exactly* which number/law is used for validation. Do not just list citations. Download links: [`JOURNALS.md`](JOURNALS.md).
 
 ---
 
@@ -610,42 +642,59 @@ W01 target: **repo skeleton** with narrative README, license, `CITATION.cff`, an
 
 ---
 
-## Appendix A — Project README template
+## Appendix A — Project README template (v2.0 case-driven)
+
+> The six mandatory sections below are enforced by the case gate in
+> [`CASES.md`](CASES.md) §7. Every repository README follows them. Journal DOIs
+> and manual download links are in [`JOURNALS.md`](JOURNALS.md).
 
 ```markdown
-# PXX · Title
+# CNN · Case title
 
-> One sentence: the question answered + position on the P–S–P–P chain.
+> One sentence: the real industrial problem + evidence level (A or B).
 
-## Motivation
-2 paragraphs. Name the reference journal and why its numbers matter.
+## Industrial problem
+Name the industrial situation (plant, process, component) and why it costs money.
+
+## Data (no plant data)
+State the evidence level. List ONLY open datasets and credible journals,
+with `data/SOURCES.md` entry, checksum and licence.
+For B-level cases include the exact disclaimer from CASES.md section 1:
+"The plant numbers quoted here are from [citation] and were NOT independently
+reproduced. Our model was exercised on [open surrogate]; our result is [number],
+comparable in method only, not in plant validation."
+
+## Tool chain
+The tools used to solve the case (from CASES.md section 2).
+
+## Journal references
+Minimum 3 entries. Each MUST state which number or law it validates.
+- [R16] Voller & Prakash (1987), DOI 10.1016/0017-9310(87)90317-6 —
+  enthalpy-porosity benchmark for the shell-growth check, Figure X.
+- [R31] Oberkampf & Roy (2010) — MMS/GCI terminology and procedures.
+- [D01] UCI Steel Plates Faults — open dataset, checksum in SOURCES.md.
+Download links: JOURNALS.md. Never commit publisher PDFs.
 
 ## Methods
-Key equations, assumptions (2D? Boussinesq? no shrinkage?), discretization,
+Key equations, assumptions (2D? Boussinesq? no shrinkage?), discretisation,
 hyperparameters, seed, solver/library versions.
 
-## Data
-| Source | License | Checksum | Notes |
-(filled from data/SOURCES.md)
-
-## Validation
+## Validation & claims
 | Quantity | This model | Reference | Difference | Uncertainty |
-(error bars required for experimental references)
+Error bars required. Separate digitisation error from model error.
+State explicitly which numbers are ours and which are external literature.
 
 ## Results
-Hero figure + 3 key metrics. Link to figures/PXX_*.py.
+Hero figure + 3 key metrics. Link to figures/CNN_*.py.
 
 ## Reproduction
-    docker compose run --rm pxx
+    docker compose run --rm cnn
     # or
-    make pxx
-
-## References
-- [R16] Voller & Prakash (1987) — used as the enthalpy-porosity benchmark, Figure X.
-- [R31] Oberkampf & Roy — V&V terminology & procedures.
+    make cnn
 
 ## Limitations
-Honest: composition range, 2D, no shrinkage, 360-sample dataset, etc.
+Honest: composition range, 2D, no shrinkage, 360-sample dataset,
+no plant validation, no certified-life claim, etc.
 ```
 
 ## Appendix B — `case.yml` template

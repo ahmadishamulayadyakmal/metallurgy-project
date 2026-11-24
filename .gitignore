@@ -29,6 +29,13 @@ venv/
 .pixi/
 envs/
 
+# Downloaded publisher PDFs and private download logs are NEVER committed.
+# See JOURNALS.md section 1 and section 7.
+papers/pdf/
+papers/LOCAL_CATALOG.md
+data/raw/*
+!data/raw/.gitkeep
+
 # Secrets
 .env
 .env.*

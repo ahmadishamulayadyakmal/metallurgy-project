@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grand Plan v1.1 · 52 Weekly Sprints · Computational Metallurgy</title>
+<meta name="description" content="12 real industrial metallurgy cases solved with machine learning, modern Fortran CFD, open datasets and credible peer-reviewed journals. No plant data is used; every project cites journals in its own ## Journal references section. Case-driven portfolio v2.0.">
+<title>12 Industrial Metallurgy Cases · ML, Modern Fortran CFD, Open Data &amp; Credible Journals · Case Portfolio v2.0 (No Plant Data)</title>
 <style>
   :root{
     --bg:#f6f7f9;--surface:#ffffff;--surface-2:#f0f2f5;--line:#dfe3e9;
@@ -163,12 +164,12 @@
 
 <header>
   <div class="wrap">
-    <div class="eyebrow">Portfolio Blueprint · v1.1 · weekly cadence</div>
-    <h1>Computational Metallurgy &amp; Materials Informatics</h1>
-    <p class="sub">52 sprints, 1 year, 1 deliverable per week. These small sprints build 12 epics: open metal data → ML → modern Fortran CFD solver → ICME alloy design, all reproducible and validated in journals.</p>
+    <div class="eyebrow">Industrial Case Portfolio · v2.0 · case-driven revision</div>
+    <h1>12 Real Industrial Metallurgy Cases, Solved with ML, Modern Fortran CFD &amp; Open Data</h1>
+    <p class="sub">Every project is an industrial case from week one: 12 real metallurgy problems solved with machine learning, modern Fortran CFD, open datasets and credible peer-reviewed journals. No plant data is used, and every project cites journals with explicit evidence levels and honest claim limits.</p>
     <div class="meta">
-      <span>52 weekly sprints</span><span>12 epics</span><span>4 quarterly gates</span>
-      <span>~31 journal references</span><span>8+ open data sources</span><span>10–12 hours/week</span>
+      <span>52 weekly sprints</span><span>12 industrial cases</span><span>4 quarterly gates</span>
+      <span>~31 journal references</span><span>8+ open data sources · no plant data</span><span>10–12 hours/week</span>
     </div>
   </div>
 </header>
@@ -176,42 +177,42 @@
 <div class="wrap">
 
   <div class="kpis">
-    <div class="kpi"><b>52</b><small>Sprints, tags w01–w52</small></div>
-    <div class="kpi"><b>12</b><small>Epics (Foundation / Core / Flagship)</small></div>
+    <div class="kpi"><b>52</b><small>Weeks W01–W52, tags w01–w52</small></div>
+    <div class="kpi"><b>12</b><small>Industrial cases C01–C12, one per repository</small></div>
     <div class="kpi"><b>4</b><small>Quarterly gates + buffer</small></div>
     <div class="kpi"><b>6</b><small>DoD criteria per sprint</small></div>
     <div class="kpi"><b>5</b><small>Required V&amp;V reports</small></div>
   </div>
 
   <section>
-    <div class="sec-head"><span class="sec-num">01</span><h2>Four competency pillars</h2>
-      <span class="sec-note">the portfolio's value lies at the intersection of the pillars</span></div>
+    <div class="sec-head"><span class="sec-num">01</span><h2>Four case themes, 12 industrial cases</h2>
+      <span class="sec-note">one flagship industrial case per repository, from week one</span></div>
     <div class="pillars">
       <div class="pillar" style="--c:var(--steel);--cs:var(--steel-soft)">
-        <div class="tag">Pillar A</div><h3>Data &amp; Informatics</h3>
-        <p>"Where does the data come from, and can it be used?"</p>
-        <ul><li>Kaggle, UCI, NEU-DET</li><li>Materials Project, AFLOW, OQMD</li><li>MatBench, NIMS MatNavi</li><li>NIST AM-Bench · pycalphad</li></ul>
+        <div class="tag">Theme 1</div><h3>Steelmaking &amp; ironmaking process control</h3>
+        <p>"Which control and quality decisions can be made from open data alone?"</p>
+        <ul><li>C01 · reproducibility of published steel models</li><li>C02 · plate-mill inspection data quality (UCI, NEU-DET)</li><li>C04 · MatBench composition screening</li><li>C05 · BOF / BF / EAF soft sensors &amp; fatigue</li></ul>
         <div class="bar"></div></div>
       <div class="pillar" style="--c:var(--plum);--cs:var(--plum-soft)">
-        <div class="tag">Pillar B</div><h3>Machine Learning &amp; AI</h3>
-        <p>"Can it predict — and can it be trusted?"</p>
-        <ul><li>XGBoost, GNN, U-Net</li><li>SHAP &amp; interpretability</li><li>Conformal / UQ</li><li>Surrogate &amp; inverse design</li></ul>
+        <div class="tag">Theme 2</div><h3>Casting &amp; solidification CFD</h3>
+        <p>"Can shell growth and segregation be predicted and verified?"</p>
+        <ul><li>C03 · shrinkage &amp; hot tearing in a cast strand</li><li>C07 · centre segregation, 231 t ingot</li><li>C08 · grain morphology &amp; dendrite control</li><li>Modern Fortran FVM / SIMPLE / GCI</li></ul>
         <div class="bar"></div></div>
       <div class="pillar" style="--c:var(--copper);--cs:var(--copper-soft)">
-        <div class="tag">Pillar C</div><h3>Numerical Modelling &amp; HPC</h3>
-        <p>"Can we simulate from equations, not just data?"</p>
-        <ul><li>Modern Fortran + fpm</li><li>FVM, SIMPLE, enthalpy-porosity</li><li>MPI / OpenMP · HDF5</li><li>OpenFOAM, FEniCSx, PRISMS-PF</li></ul>
+        <div class="tag">Theme 3</div><h3>Heat treatment, fatigue &amp; integrity</h3>
+        <p>"Where does a part distort, crack or fail in service?"</p>
+        <ul><li>C10 · quench distortion &amp; cracking of forgings</li><li>C11 · hydrogen-assisted fatigue of API 5L pipes</li><li>JMAK / Koistinen–Marburger kinetics</li><li>Oyane damage &amp; interpolation stress test</li></ul>
         <div class="bar"></div></div>
       <div class="pillar" style="--c:var(--teal);--cs:var(--teal-soft)">
-        <div class="tag">Pillar D</div><h3>Reproducible Engineering</h3>
-        <p>"Can someone else repeat it next week?"</p>
-        <ul><li>DVC, Docker, GitHub Actions</li><li>MMS, GCI, error bar</li><li>pytest + pFUnit</li><li>CITATION.cff, Zenodo DOI</li></ul>
+        <div class="tag">Theme 4</div><h3>Additive manufacturing &amp; surface inspection</h3>
+        <p>"Can defects be found before the part is scrapped?"</p>
+        <ul><li>C06 · surface defects on a hot-rolling line</li><li>C09 · keyhole porosity in LPBF IN718</li><li>C12 · evidence audit, DOI, case compendium</li><li>NIST AM-Bench · PRISMS-PF · Zenodo DOI</li></ul>
         <div class="bar"></div></div>
     </div>
   </section>
 
   <section>
-    <div class="sec-head"><span class="sec-num">02</span><h2>Common thread: the P–S–P–P chain</h2>
+    <div class="sec-head"><span class="sec-num">02</span><h2>Common thread: 12 cases, one P–S–P–P chain</h2>
       <span class="sec-note">ICME framework · Olson, Science 1997</span></div>
     <div class="flow">
       <div class="chain">
@@ -224,17 +225,17 @@
         <div class="node"><div class="lbl">Performance</div><h4>In-service performance</h4>
           <p>Fatigue life, corrosion, reliability, domain limits.</p><span class="tool">conformal · Weibull</span></div>
       </div>
-      <p class="caption">Every sprint must state its position in this chain. That is what makes the 52 sprints read as one research effort, not 52 isolated tasks.</p>
+      <p class="caption">Every case states its position in this chain. That is what makes the 12 industrial cases read as one research effort, not 12 isolated demos — each grounded in open data and cited journals, never plant data.</p>
     </div>
   </section>
 
   <section>
-    <div class="sec-head"><span class="sec-num">03</span><h2>52 sprints, 4 quarters</h2>
-      <span class="sec-note">1 week = 1 completed deliverable + wNN tag</span></div>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Case map · 12 cases over 52 weeks, 4 quarters</h2>
+      <span class="sec-note">1 week = 1 case deliverable + wNN tag</span></div>
     <div class="qgrid">
 
       <div class="qcard" style="--qc:var(--teal)">
-        <div class="qhead"><div class="qn">Q1 · W01–W13</div><b>Foundation</b><small>"can build, can measure"</small></div>
+        <div class="qhead"><div class="qn">Q1 · W01–W13 · C01–C03</div><b>Cases C01–C03</b><small>"Q1 = C01–C03 · review W13"</small></div>
         <div class="qlist">
           <div class="wk" style="--tc:var(--teal)"><span class="wn">W01</span><span class="wt">Repo skeleton + README + license</span></div>
           <div class="wk" style="--tc:var(--teal)"><span class="wn">W02</span><span class="wt">Environment, Docker, CI hello-world</span></div>
@@ -254,7 +255,7 @@
       </div>
 
       <div class="qcard" style="--qc:var(--plum)">
-        <div class="qhead"><div class="qn">Q2 · W14–W26</div><b>ML core</b><small>"honest predictions"</small></div>
+        <div class="qhead"><div class="qn">Q2 · W14–W26 · C04–C06</div><b>Cases C04–C06</b><small>"Q2 = C04–C06 · review W26"</small></div>
         <div class="qlist">
           <div class="wk" style="--tc:var(--plum)"><span class="wn">W14</span><span class="wt">MatBench harness + official split + MLflow</span></div>
           <div class="wk" style="--tc:var(--plum)"><span class="wn">W15</span><span class="wt">Magpie features → RF / XGBoost</span></div>
@@ -274,7 +275,7 @@
       </div>
 
       <div class="qcard" style="--qc:var(--copper)">
-        <div class="qhead"><div class="qn">Q3 · W27–W39</div><b>CFD &amp; microstructure</b><small>"verified physics"</small></div>
+        <div class="qhead"><div class="qn">Q3 · W27–W39 · C07–C09</div><b>Cases C07–C09</b><small>"Q3 = C07–C09 · review W39"</small></div>
         <div class="qlist">
           <div class="wk" style="--tc:var(--copper)"><span class="wn">W27</span><span class="wt">2D convection–diffusion: upwind + QUICK</span></div>
           <div class="wk" style="--tc:var(--copper)"><span class="wn">W28</span><span class="wt">SIMPLE + lid-driven cavity (Ghia)</span></div>
@@ -294,7 +295,7 @@
       </div>
 
       <div class="qcard" style="--qc:var(--steel)">
-        <div class="qhead"><div class="qn">Q4 · W40–W52</div><b>AM, flagship, release</b><small>"become a product"</small></div>
+        <div class="qhead"><div class="qn">Q4 · W40–W52 · C10–C12</div><b>Cases C10–C12</b><small>"Q4 = C10–C12 · review W52"</small></div>
         <div class="qlist">
           <div class="wk" style="--tc:var(--copper)"><span class="wn">W40</span><span class="wt">Rosenthal verification (analytical solution)</span></div>
           <div class="wk" style="--tc:var(--copper)"><span class="wn">W41</span><span class="wt">Marangoni + recoil pressure</span></div>
@@ -315,33 +316,33 @@
 
     </div>
     <div class="legend">
-      <span><i style="background:var(--steel)"></i>Track A · Data</span>
-      <span><i style="background:var(--plum)"></i>Track B · ML</span>
-      <span><i style="background:var(--copper)"></i>Track C · Numerical / CFD</span>
-      <span><i style="background:var(--teal)"></i>Track D · Infra &amp; release</span>
-      <span><i style="background:var(--red)"></i>Review week / gate (doubles as buffer)</span>
+      <span><i style="background:var(--steel)"></i>Case focus · data &amp; provenance</span>
+      <span><i style="background:var(--plum)"></i>Case focus · ML &amp; uncertainty</span>
+      <span><i style="background:var(--copper)"></i>Case focus · modern Fortran CFD</span>
+      <span><i style="background:var(--teal)"></i>Case focus · infra, CV &amp; release</span>
+      <span><i style="background:var(--red)"></i>Review weeks W13 / W26 / W39 / W52 · Q1 = C01–C03 · Q2 = C04–C06 · Q3 = C07–C09 · Q4 = C10–C12</span>
     </div>
   </section>
 
   <section>
-    <div class="sec-head"><span class="sec-num">04</span><h2>12 epics behind the 52 sprints</h2>
-      <span class="sec-note">F = Foundation · C = Core · S = Flagship</span></div>
+    <div class="sec-head"><span class="sec-num">04</span><h2>12 industrial cases · case map</h2>
+      <span class="sec-note">Q1 = C01–C03 · Q2 = C04–C06 · Q3 = C07–C09 · Q4 = C10–C12 · evidence A / B · no plant data</span></div>
     <div class="tbl-wrap">
       <table>
-        <thead><tr><th>Epic</th><th>Name</th><th>Track</th><th>Tier</th><th>Sprint</th><th>Key validation</th></tr></thead>
+        <thead><tr><th>Case</th><th>Industrial problem</th><th>Evidence</th><th>Quarter</th><th>Weeks</th><th>Repository &amp; tool focus</th></tr></thead>
         <tbody>
-          <tr><td class="code">E01</td><td class="title">Infra &amp; toolchain</td><td><span class="chip tD">D · Infra</span></td><td><span class="tier f">F</span></td><td>W01–W04</td><td>Build on 2 OS + green CI</td></tr>
-          <tr><td class="code">E02</td><td class="title">Data lake &amp; quality gate</td><td><span class="chip tA">A · Data</span></td><td><span class="tier f">F</span></td><td>W05–W08</td><td>20 validation rules + checksum + license</td></tr>
-          <tr><td class="code">E03</td><td class="title">Core Fortran solver (1D/2D)</td><td><span class="chip tC">C · Numerical</span></td><td><span class="tier f">F</span></td><td>W09–W13, W27–W31</td><td>MMS order-2 + Stefan + Voller &amp; Prakash</td></tr>
-          <tr><td class="code">E04</td><td class="title">MatBench benchmark</td><td><span class="chip tA">A · Data</span></td><td><span class="tier f">F</span></td><td>W14–W17</td><td>Official leaderboard, 5-fold split Dunn 2020</td></tr>
-          <tr><td class="code">E05</td><td class="title">CALPHAD features &amp; mechanical properties</td><td><span class="chip tB">B · ML</span></td><td><span class="tier c">C</span></td><td>W18–W21</td><td>Feature ablation + SHAP + conformal interval</td></tr>
-          <tr><td class="code">E06</td><td class="title">Fatigue UQ &amp; steel defect CV</td><td><span class="chip tB">B · ML</span></td><td><span class="tier c">C</span></td><td>W22–W25</td><td>Interval calibration + per-class Dice</td></tr>
-          <tr><td class="code">E07</td><td class="title">2D CFD &amp; macrosegregation</td><td><span class="chip tC">C · Numerical</span></td><td><span class="tier c">C</span></td><td>W32–W35</td><td>Bennon–Incropera + OpenFOAM + scaling</td></tr>
-          <tr><td class="code">E08</td><td class="title">Phase-field microstructure</td><td><span class="chip tC">C · Numerical</span></td><td><span class="tier s">S</span></td><td>W36–W38</td><td>Burke–Turnbull law + P7 coupling</td></tr>
-          <tr><td class="code">E09</td><td class="title">Melt pool LPBF &amp; AM-Bench</td><td><span class="chip tC">C · Numerical</span></td><td><span class="tier s">S</span></td><td>W40–W44</td><td>NIST AM-Bench with error bar + Rosenthal</td></tr>
-          <tr><td class="code">E10</td><td class="title">Heat treatment &amp; inverse design</td><td><span class="chip tB">B · ML</span></td><td><span class="tier c">C</span></td><td>W45–W46</td><td>Native JMAK / K–M kinetics solver</td></tr>
-          <tr><td class="code">E11</td><td class="title">ICME end-to-end</td><td><span class="chip tD">D · Integration</span></td><td><span class="tier s">S</span></td><td>W47–W48</td><td>Re-check recommendations against full physics model</td></tr>
-          <tr><td class="code">E12</td><td class="title">Release, papers, portfolio</td><td><span class="chip tD">D · Integration</span></td><td><span class="tier s">S</span></td><td>W49–W52</td><td>CI on 2 OS + DOI + third-party reproduction</td></tr>
+          <tr><td class="code">C01</td><td class="title">Published steel-property ML results that do not reproduce across environments</td><td><span class="chip tD">A</span></td><td><span class="tier f">1</span></td><td>W01–W04</td><td>E01 · e01-infra-toolchain · tools: reproducibility, CI, provenance, metalkit</td></tr>
+          <tr><td class="code">C02</td><td class="title">Faulty / inconsistent quality-inspection records in a steel plate mill</td><td><span class="chip tA">A</span></td><td><span class="tier f">1</span></td><td>W05–W08</td><td>E02 · e02-data-lake-quality-gate · tools: data quality, schemas, units, anomaly detection</td></tr>
+          <tr><td class="code">C03</td><td class="title">Shrinkage and hot tearing in a continuously cast steel strand</td><td><span class="chip tC">A</span></td><td><span class="tier f">1</span></td><td>W09–W12</td><td>E03 · e03-fortran-solver-core · tools: modern Fortran, enthalpy–porosity, MMS, Stefan</td></tr>
+          <tr><td class="code">C04</td><td class="title">Screening alloy compositions before expensive lab trials</td><td><span class="chip tA">A</span></td><td><span class="tier f">2</span></td><td>W14–W17</td><td>E04 · e04-matbench-benchmark · tools: materials informatics, RF/XGBoost, official splits</td></tr>
+          <tr><td class="code">C05</td><td class="title">BOF endpoint control, blast-furnace silicon, EAF slag foaming, steel fatigue</td><td><span class="chip tB">A + B</span></td><td><span class="tier c">2</span></td><td>W18–W21</td><td>E05 · e05-calphad-mechanical-properties · tools: hybrid physics+ML, LSTM, SHAP, conformal UQ, CALPHAD</td></tr>
+          <tr><td class="code">C06</td><td class="title">Surface-defect detection on a hot-rolling production line</td><td><span class="chip tB">A</span></td><td><span class="tier c">2</span></td><td>W22–W25</td><td>E06 · e06-steel-defect-cv · tools: U-Net/FPN, per-class Dice, inference timing</td></tr>
+          <tr><td class="code">C07</td><td class="title">Centre segregation and inclusion bands in slab casting and a 231 t ingot</td><td><span class="chip tC">A + B</span></td><td><span class="tier c">3</span></td><td>W27–W30</td><td>E07 · e07-cfd-macrosegregation · tools: 2D FVM/SIMPLE, MPI, GCI, cross-code</td></tr>
+          <tr><td class="code">C08</td><td class="title">Grain morphology / dendrite control in weld and AM microstructures</td><td><span class="chip tC">A</span></td><td><span class="tier s">3</span></td><td>W31–W34</td><td>E08 · e08-phase-field-microstructure · tools: phase-field, PRISMS-PF comparison, coupling</td></tr>
+          <tr><td class="code">C09</td><td class="title">Keyhole porosity and in-situ defect detection in LPBF IN718</td><td><span class="chip tC">A</span></td><td><span class="tier s">3</span></td><td>W35–W38</td><td>E09 · e09-lpbf-melt-pool-am-bench · tools: Fortran FVM, Rosenthal check, PINN, CNN-LSTM, AM-Bench</td></tr>
+          <tr><td class="code">C10</td><td class="title">Quench distortion and cracking of large forgings and tool steel</td><td><span class="chip tB">A + B</span></td><td><span class="tier c">4</span></td><td>W40–W43</td><td>E10 · e10-heat-treatment-inverse-design · tools: FEM thermal–metallurgical, Oyane damage, surrogate</td></tr>
+          <tr><td class="code">C11</td><td class="title">Hydrogen-assisted fatigue of API 5L pipelines reused for H₂</td><td><span class="chip tD">A</span></td><td><span class="tier s">4</span></td><td>W44–W47</td><td>E11 · e11-icme-end-to-end · tools: ANN vs RF, interpolation test, ICME DAG, provenance</td></tr>
+          <tr><td class="code">C12</td><td class="title">Cross-case evidence audit, DOI release and public case compendium</td><td><span class="chip tD">A</span></td><td><span class="tier s">4</span></td><td>W48–W51</td><td>E12 · e12-release-paper-portfolio · tools: Zenodo DOI, BibTeX, V&amp;V audit, portfolio site</td></tr>
         </tbody>
       </table>
     </div>
@@ -357,11 +358,11 @@
           <li>1 PR merged (PR title = sprint title)</li>
           <li>Green tests: pytest and/or fpm test</li>
           <li>1 new artifact: module, table, figure, V&amp;V report, model card</li>
-          <li>1 paragraph in the epic README (what changed, which numbers)</li>
+          <li>1 paragraph in the case README (what changed, which numbers)</li>
           <li>1 sprint note in docs/sprints/wNN.md</li>
           <li>Tag wNN + CHANGELOG.md entry</li>
         </ul>
-        <p style="margin-top:12px;font-size:11.5px;color:var(--ink-3)">All present = done. One missing = not done, even if the code runs.</p>
+        <p style="margin-top:12px;font-size:11.5px;color:var(--ink-3)">All present = done. One missing = not done, even if the code runs. Case-level gate (v2.0): before a case tag, its README must contain ## Industrial problem, ## Data (no plant data, evidence A or B), ## Tool chain, ## Journal references, ## Validation &amp; claims, and ## Limitations.</p>
       </div>
       <div class="card">
         <h3 style="color:var(--red)">Slip rules</h3>
@@ -369,8 +370,8 @@
           <li><b>Wednesday:</b> 30% new scope? cut 30% now, don't wait until Friday.</li>
           <li><b>Max. 1-week carry-over.</b> Two consecutive slips → use the review week as a buffer.</li>
           <li><b>Do not</b> lower the DoD standard to catch up. A small but clean sprint is better.</li>
-          <li>More than 3 sprint slips per quarter → cut one entire epic.</li>
-          <li>Cut candidates: <b>E06 (CV / fatigue)</b> or <b>E08 (phase-field)</b>. Not E03/E07/E12.</li>
+          <li>More than 3 sprint slips per quarter → cut one entire case.</li>
+          <li>Cut candidates: <b>C06 (E06, surface-defect CV)</b> or <b>C08 (E08, phase-field)</b>. Not C03/C07/C12 (E03/E07/E12).</li>
         </ul>
       </div>
     </div>
@@ -378,7 +379,7 @@
 
   <section>
     <div class="sec-head"><span class="sec-num">06</span><h2>Open-source stack</h2>
-      <span class="sec-note">Windows: WSL2 + Docker for CFD, MSYS2/oneAPI for Fortran</span></div>
+      <span class="sec-note">Every case uses only open datasets and peer-reviewed journals; no plant data · Windows: WSL2 + Docker for CFD, MSYS2/oneAPI for Fortran</span></div>
     <div class="stack">
       <div class="sc"><h4>Python &amp; Data</h4><div class="pills"><span>numpy</span><span>scipy</span><span>pandas</span><span>xarray</span><span>polars</span><span>duckdb</span><span class="hl">pint</span><span>pandera</span><span>DVC</span></div></div>
       <div class="sc"><h4>ML &amp; MLOps</h4><div class="pills"><span>scikit-learn</span><span>xgboost</span><span>lightgbm</span><span>pytorch</span><span>shap</span><span>optuna</span><span>mapie</span><span>pymc</span><span>MLflow</span><span>pymoo</span></div></div>
@@ -391,7 +392,7 @@
 
   <section>
     <div class="sec-head"><span class="sec-num">07</span><h2>Key journal references</h2>
-      <span class="sec-note">31 complete entries in GRAND_PLAN.md §6</span></div>
+      <span class="sec-note">JOURNALS.md (R01–R31, Y2R01–Y2R16, D01–D08) · CASES.md · every project README carries its own ## Journal references section</span></div>
     <div class="two">
       <div class="card refs">
         <div class="r"><span class="id">R01</span><div><b>Olson (1997), Science 277, 1237–1242</b> — P–S–P–P / ICME framework.</div></div>
@@ -426,7 +427,7 @@
       <div class="card">
         <h3 style="color:var(--red)">Weekly cadence risks</h3>
         <div class="risk">
-          <div class="rk"><b>Sprints become demos, not research</b><span>Every sprint must have 1 reference + 1 number, not just a screenshot.</span></div>
+          <div class="rk"><b>Cases become demos, not research</b><span>Every case must cite 1 journal reference + 1 measured number, not just a screenshot.</span></div>
           <div class="rk"><b>Technical debt piles up</b><span>Tests &amp; CI are part of the weekly DoD, not "later".</span></div>
           <div class="rk"><b>Burnout in weeks 15–20</b><span>4 review weeks = buffers; 10–12 hours, not 25.</span></div>
           <div class="rk"><b>Scope creep</b><span>Cut 30% on Wednesday; max. 1-week carry-over.</span></div>
@@ -437,19 +438,19 @@
       <div class="st"><div class="d">W01 · Day 1</div><p>git init, folder structure, narrative README, LICENSE, justfile</p></div>
       <div class="st"><div class="d">Day 2</div><p>CITATION.cff, SOURCES.md, docs/sprints/w01.md, issue DoD</p></div>
       <div class="st"><div class="d">Day 3</div><p>Read R01 + R16, fill in references.bib + 2 notes</p></div>
-      <div class="st"><div class="d">Day 4</div><p>docs/index.md: map of 12 epics + 52 sprints</p></div>
+      <div class="st"><div class="d">Day 4</div><p>docs/index.md: map of 12 cases C01–C12 + 52 weeks W01–W52</p></div>
       <div class="st"><div class="d">Day 5</div><p>README readable in 60 seconds, tag w01, sprint note</p></div>
     </div>
   </section>
 
   <div class="callout">
-    <b>What people see after 52 weeks:</b> 52 tags, ~52 PRs, 12 epics with paper-format READMEs, 5 V&amp;V reports, 1 DOI, 1 preprint.
-    Not "52 half-finished repos" — but a single ICME pipeline with clear provenance. <b>Weekly consistency itself is already proof of competence.</b>
+    <b>What people see after 52 weeks:</b> 52 tags, ~52 PRs, 12 industrial cases with paper-format READMEs and their own ## Journal references, 5 V&amp;V reports, 1 DOI, 1 preprint.
+    Not "52 half-finished repos" — but 12 reproducible case studies built on open datasets and peer-reviewed journals, with no plant data and honest claim limits. <b>Weekly consistency itself is already proof of competence.</b>
   </div>
 
   <footer>
-    <span>Grand Plan v1.1 · 24 November 2026 · D:/Github/Metallurgy Project</span>
-    <span>Details: WEEKLY_PLAN.md (52 sprints) · GRAND_PLAN.md (epic depth)</span>
+    <span>Case Portfolio v2.0 · 24 November 2026 · case-driven revision · D:/Github/Metallurgy Project</span>
+    <span>Details: CASES.md (case map) · JOURNALS.md (references) · WEEKLY_PLAN.md (52 weeks) · GRAND_PLAN.md (methods &amp; V&amp;V)</span>
   </footer>
 
 </div>

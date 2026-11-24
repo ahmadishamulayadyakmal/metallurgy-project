@@ -3,6 +3,38 @@
 > Companion to `GRAND_PLAN.md`. Version 1.1 · 24 November 2026
 > Ground rule: **one week = one sprint = one deliverable that is finished, passes tests, and is tagged.**
 
+> ## ⚠ Revision notice — v2.0 case-driven restructuring (24 November 2026)
+>
+> The sprint **discipline** in this document is unchanged, but the **content** of
+> each sprint is now driven by an industrial case, not by a tool-building epic.
+> **[`CASES.md`](CASES.md)** is authoritative: 12 cases `C01`–`C12`, one per
+> repository, four weeks each, with review weeks W13, W26, W39, W52.
+> **[`JOURNALS.md`](JOURNALS.md)** lists the papers to download before each case.
+>
+> | Case | Weeks | Repository | Case | Weeks | Repository |
+> |---|---|---|---|---|---|
+> | C01 | W01–W04 | E01 | C07 | W27–W30 | E07 |
+> | C02 | W05–W08 | E02 | C08 | W31–W34 | E08 |
+> | C03 | W09–W12 | E03 | C09 | W35–W38 | E09 |
+> | C04 | W14–W17 | E04 | C10 | W40–W43 | E10 |
+> | C05 | W18–W21 | E05 | C11 | W44–W47 | E11 |
+> | C06 | W22–W25 | E06 | C12 | W48–W51 | E12 |
+>
+> Review / slip weeks: W13, W26, W39, W52. §3 below keeps the original
+> tool-oriented sprint table; where it conflicts with the case map above, the
+> case map wins. Two extra rules now apply to every sprint and every case:
+>
+> 1. **No plant data.** Only open datasets and credible journals; evidence level
+>    A or B must be declared in `data/SOURCES.md` before any figure is generated
+>    (`CASES.md` §1). B cases must carry the exact disclaimer sentence.
+> 2. **Journal references per case.** Before a case tag `cNN` is created, the
+>    case README must contain Industrial problem, Data (no plant data), Tool
+>    chain, Journal references (>= 3 IDs, each stating what it validates),
+>    Validation & claims, and Limitations (`CASES.md` §7).
+>
+> Year 2 (`W53`–`W104`) continues with `Y2-C01`–`Y2-C12` in
+> [`YEAR2_PLAN.md`](YEAR2_PLAN.md), using the same 12 repositories.
+
 ---
 
 ## 0. Why not "52 separate projects"
@@ -74,81 +106,89 @@ If any one is missing → the sprint is **not** complete, even if the code runs.
 
 ---
 
-## 3. Table of 52 sprints
+## 3. Table of 52 sprints (case-driven, v2.0)
 
-The **Ref** column = the sprint's main journal reference (see `GRAND_PLAN.md` §6).
+Each week advances **one industrial case** from [`CASES.md`](CASES.md). The
+`Ref` column gives the journal reference(s) to have downloaded **before** the
+sprint starts — see [`JOURNALS.md`](JOURNALS.md) §6 for the per-case list.
+Evidence levels: **A** = open data with our own numbers; **B** = journal plant
+numbers quoted as external literature only (no plant data available).
 
-### Q1 · Foundations — "can build, can measure" (W01–W13)
+### Q1 · Cases C01–C03 — "can reproduce, can measure" (W01–W13)
 
-| W | Sprint | Concrete deliverable | Ref |
-|---|---|---|---|
-| **W01** | Repo skeleton | Folder structure §9, narrative `README.md`, `LICENSE`, `CITATION.cff`, `.gitignore`, `justfile` | R01 |
-| **W02** | Reproducible environment | `pixi.toml`/`environment.yml`, `Dockerfile`, CI hello-world (Python + Fortran build) | R31 |
-| **W03** | `libthermo` skeleton | `fpm new`, `fpm.toml`, `stdlib`, 1 unit test with `test-drive`/`pFUnit`, CI matrix ubuntu+windows | R16 |
-| **W04** | `metalkit` skeleton | `pyproject.toml`, CLI `metalkit --help`, pytest, pre-commit, docs stub | R06 |
-| **W05** | Ingest tabular dataset #1 | UCI Steel Plates Faults loader + `pandera` schema + 5 validation tests | R07 |
-| **W06** | Ingest tabular dataset #2 | MatBench `matbench_steels` + transcription of 360 NIMS samples + `data/SOURCES.md` + checksums | R09 |
-| **W07** | Unit & composition safety | `pint` layer, wt%↔at% normalization, `Σ=100` check, 15 edge-case tests | R06 |
-| **W08** | Quality report + dashboard | CLI `metalkit report` → HTML quality report; **E02 complete**, tag `v0.1-data` | R07 |
-| **W09** | Mesh module (Fortran) | Structured 2D grid, ghost cells, indexing test, VTK export | R16 |
-| **W10** | Diffusion operator + MMS | Steady 1D FVM diffusion, accuracy order test (target ≈2), MMS report | R20 |
-| **W11** | Transient + Stefan | Implicit time stepping, verification against Stefan/Neumann solution (error <2%) | R16 |
-| **W12** | 1D enthalpy-porosity | Latent heat source + `f_l(T)`, verification of front position vs analytical | R16, R19 |
-| **W13** | **Q1 Review** | Tag `v0.2-solver`, first GCI report, 1-page retrospective, re-plan Q2 | R31 |
+| W | Case | Sprint | Concrete deliverable | Ref | Evidence |
+|---|---|---|---|---|---|
+| **W01** | C01 | Reproducibility audit setup | Folder structure, case-driven `README.md` with `## Journal references`, `LICENSE`, `CITATION.cff`, `justfile`, `data/SOURCES.md` | R07, R08 | A |
+| **W02** | C01 | Locked environment | `pixi.toml` / `environment.yml`, `Dockerfile`, CI (Python + Fortran build) on Ubuntu + Windows | R31 | A |
+| **W03** | C01 | Baseline reproduction attempt | Reproduce one published steel-property score from D01/D04; document what fails and why | R07, Y2R12 | A |
+| **W04** | C01 | Case report + `metalkit` | `metalkit` CLI + pytest, provenance manifest, `c01` tag, 1-page reproducibility audit with reproduced vs external numbers | R08, R31, D01 | A |
+| **W05** | C02 | Ingest mill inspection data | UCI Steel Plates Faults loader + `pandera` schema + 5 validation tests | D01, R09 | A |
+| **W06** | C02 | Units & leakage | `pint` layer, wt% conversion, `Sigma=100` check, duplicate/leakage detection | R07, R09 | A |
+| **W07** | C02 | Quality gate | 20+ schema rules, checksum manifest, `data/catalog.yml`, HTML quality report | R07, Y2R12 | A |
+| **W08** | C02 | Before/after case report | Show the effect of cleaning on a classifier; corrupt-copy rejection test; `c02` tag | D01, D02 | A |
+| **W09** | C03 | Mesh + diffusion (Fortran) | Structured 1D/2D grid, ghost cells, FVM diffusion, indexing tests | R16, R20 | A |
+| **W10** | C03 | MMS order-of-accuracy | Manufactured solution test, observed order report (target approx. 2) | R31, R20 | A |
+| **W11** | C03 | Stefan verification | Transient implicit stepping; front position vs analytical Stefan solution, error < 1% | R16, R19 | A |
+| **W12** | C03 | 1D enthalpy–porosity | Latent-heat source + Darcy mushy source, energy conservation < 0.5%, GCI table, `c03` tag | R16, R17, R31 | A |
+| **W13** | — | **Q1 Review** | Gate G1: build on 2 OS, MMS + Stefan reports; 1-page retrospective; re-plan Q2 | R31 | — |
 
-### Q2 · ML core — "honest predictions" (W14–W26)
+### Q2 · Cases C04–C06 — "honest predictions from open data" (W14–W26)
 
-| W | Sprint | Concrete deliverable | Ref |
-|---|---|---|---|
-| **W14** | MatBench harness | Loader for 3 tasks + **official split** 5-fold + MLflow logging + dummy baseline score | R08 |
-| **W15** | Composition baseline | Magpie composition features → RF & XGBoost, score table vs leaderboard | R07, R08 |
-| **W16** | Structure features & GNN | `matminer` structure featurizer + `matgl` (MEGNet/CGCNN), comparison of data scales | R08, R04 |
-| **W17** | MatBench report | "When GNN wins" + SHAP + **E04 complete**, public notebook | R08, R05 |
-| **W18** | pycalphad basics | Read TDB, compute phase fractions vs T, plot binary phase diagram, numerical tests | R13 |
-| **W19** | CALPHAD feature generator | Features: phase fractions, driving force, solvus, T-solidus/liquidus → feature table | R13, R12 |
-| **W20** | P2 dataset + ablation | Merge NIMS + CALPHAD features; 3-level ablation experiment (composition / +CALPHAD / +process) | R09, R10 |
-| **W21** | P2 model + UQ | XGBoost + conformal 90% + Hall–Petch monotonicity check + model card; tag `v0.2-ml` | R09, R25 |
-| **W22** | Fatigue & Weibull | NIMS fatigue subset: Weibull + interval calibration, benchmark vs Choi (2019) | R10, R31 |
-| **W23** | Severstal EDA + baseline | RLE decoder + mask builder + U-Net baseline + initial Dice | R05 |
-| **W24** | Training + per-class Dice | Augmentation, imbalance handling, per-class evaluation, confusion matrix | R05 |
-| **W25** | Deploy + publication | ONNX inference + Streamlit demo + public Kaggle notebook; **E06 complete** | R05 |
-| **W26** | **Q2 Review** | 3 final model cards, 2 benchmark tables, retrospective, re-plan Q3 | R31 |
+| W | Case | Sprint | Concrete deliverable | Ref | Evidence |
+|---|---|---|---|---|---|
+| **W14** | C04 | MatBench harness | Loader for 3 tasks, official 5-fold split, MLflow logging, dummy baseline | R08, D04 | A |
+| **W15** | C04 | Composition baseline | `matminer` features -> RF & XGBoost, score table vs leaderboard | R02, R06, R07 | A |
+| **W16** | C04 | Featurization study | Structure vs composition features, data-scale comparison, SHAP | R04, R05, R08 | A |
+| **W17** | C04 | Screening case report | Ranked shortlist with intervals, model card, domain-shift warning, `c04` tag | R08, D08 | A |
+| **W18** | C05 | BOF endpoint (B case) | Hybrid heat/mass-balance + ANN on open surrogate; B-level disclaimer; external 3.7% / 9.77% cited only | Y2R01, R13 | B |
+| **W19** | C05 | Blast-furnace silicon | Leakage-safe time split + XGBoost + conformal intervals; external 91% cited only | Y2R02, R12 | B |
+| **W20** | C05 | EAF slag foaming | LSTM vs tabular baseline, sensitivity pruning, SHAP; external RMSE/R2 cited only | Y2R03, R12 | B |
+| **W21** | C05 | NIMS fatigue (A case) | `pycalphad` features, XGBoost, conformal coverage, error-modality plot, 4 model cards, `c05` tag | R09, R10, Y2R12, D05 | A |
+| **W22** | C06 | Severstal EDA + baseline | RLE decoder, mask builder, U-Net baseline, initial per-class Dice | Y2R14, D03 | A |
+| **W23** | C06 | Training + imbalance | Augmentation, class-imbalance handling, per-class Dice, confusion matrix | Y2R11 | A |
+| **W24** | C06 | Failure analysis | Error gallery of small/faint defects, inference timing on one declared device | D02, Y2R11 | A |
+| **W25** | C06 | Case report | Limitations section, competition terms in `data/SOURCES.md`, `c06` tag | Y2R14 | A |
+| **W26** | — | **Q2 Review** | Gate G2: 2 benchmark tables + 3 model cards; retrospective; re-plan Q3 | R31 | — |
 
-### Q3 · CFD & microstructure — "verified physics" (W27–W39)
+### Q3 · Cases C07–C09 — "verified physics" (W27–W39)
 
-| W | Sprint | Concrete deliverable | Ref |
-|---|---|---|---|
-| **W27** | 2D convection–diffusion | Upwind + QUICK schemes, accuracy & stability tests (Peclet sweep) | R20 |
-| **W28** | SIMPLE + lid-driven cavity | Pressure–velocity coupling, verification against Ghia et al. benchmark | R20 |
-| **W29** | Natural convection | Natural convection cavity, verification against de Vahl Davis benchmark | R16 |
-| **W30** | 2D enthalpy-porosity | Reproduction of Voller & Prakash (1987) benchmark figure — **P6 headline number** | R16 |
-| **W31** | I/O & automatic figures | HDF5 output, `pyvista`/ParaView pipeline, `make figures`; **E03 complete**, tag `v0.3-solver` | R16 |
-| **W32** | MPI + scaling | Domain decomposition + halo exchange, strong/weak scaling on 1–32 cores | R20 |
-| **W33** | Species transport | Bennon–Incropera: species equations + coupling with binary phase diagram | R17, R18 |
-| **W34** | 2D macrosegregation | Binary ingot case, centerline profile vs literature, segregation map | R17, R18 |
-| **W35** | Cross-code verification | Identical case in OpenFOAM, report of differences + tolerance; tag `v0.4-cfd` | R31 |
-| **W36** | Grain growth (Allen–Cahn) | FiPy/FEniCSx implementation, verification of `dⁿ − d₀ⁿ = Kt` | R22, R24 |
-| **W37** | Dendrites + anisotropy | Growth anisotropy, Ivantsov check, tip radius analysis | R23 |
-| **W38** | Coupling P7 → P8 | Temperature field handoff via HDF5, 1 end-to-end case | R22, R21 |
-| **W39** | **Q3 Review** | Bundle of 5 V&V reports, scaling plot, retrospective, re-plan Q4 | R31 |
+| W | Case | Sprint | Concrete deliverable | Ref | Evidence |
+|---|---|---|---|---|---|
+| **W27** | C07 | 2D convection–diffusion | Upwind + QUICK schemes, Peclet sweep, accuracy and stability tests | R20, R16 | A |
+| **W28** | C07 | SIMPLE + verification | Pressure–velocity coupling, lid-driven cavity check, energy/solute conservation | R20, R17 | A |
+| **W29** | C07 | Solute + particles | Bennon–Incropera species transport, Lagrangian inclusion tracking, capture criterion | R17, R18, Y2R04 | A |
+| **W30** | C07 | Segregation case reports | Digitised 231 t profiles with stated uncertainty, GCI, cross-code comparison, B-level disclaimers, `c07` tag | Y2R05, Y2R06, Y2R16, R31 | A + B |
+| **W31** | C08 | Grain growth verification | Phase-field / PRISMS-PF case, `d^n - d0^n = Kt` exponent check | R22, R24 | A |
+| **W32** | C08 | Dendrites + anisotropy | Growth anisotropy, Ivantsov check, tip-radius analysis | R23, R21 | A |
+| **W33** | C08 | Coupling from C07 | Thermal-history handoff from C07 field via HDF5, one end-to-end run | R21, R22 | A |
+| **W34** | C08 | Case report | Mesh convergence, PRISMS-PF comparison, V&V note, `c08` tag | R22, R31 | A |
+| **W35** | C09 | Melt-pool solver + Rosenthal | Fortran FVM heat flow, analytical weld-pool verification | R29, R27 | A |
+| **W36** | C09 | AM-Bench calibration | Seven-condition IN718 case, absorptivity calibration on training conditions | R30, Y2R15, D06 | A |
+| **W37** | C09 | Held-out validation | >= 1 held-out condition, per-condition errors, GCI and error bars | R30, Y2R09 | A |
+| **W38** | C09 | Defect classifier + report | PINN surrogate + CNN-LSTM, per-class F1, ablation, `c09` tag | Y2R10, R28 | A |
+| **W39** | — | **Q3 Review** | Gate G3: 5 V&V reports + scaling plot; retrospective; re-plan Q4 | R31 | — |
 
-### Q4 · AM, flagship, release — "become a product" (W40–W52)
+### Q4 · Cases C10–C12 — "become an auditable product" (W40–W52)
 
-| W | Sprint | Concrete deliverable | Ref |
-|---|---|---|---|
-| **W40** | Rosenthal verification | Analytical melt pool solution + solver limit check | R29 |
-| **W41** | Marangoni + recoil | Surface tension gradient + recoil pressure, stability test | R27, R28 |
-| **W42** | AM-Bench setup + calibration | IN625/IN718 case per NIST geometry, absorptivity calibration | R30 |
-| **W43** | AM-Bench validation | Width/depth table vs measurements **with error bars**; `v0.5-am` | R30, R27 |
-| **W44** | Melt pool surrogate | GP/NN from CFD data: process → geometry, error <5%; **E09 complete** | R30, R04 |
-| **W45** | Heat treatment generator | JMAK + Koistinen–Marburger + pycalphad → validated synthetic dataset | R26 |
-| **W46** | Surrogate + inverse design | Surrogate <2 HRC, NSGA-II optimization, interactive Pareto front; **E10 complete** | R26, R01 |
-| **W47** | ICME orchestration | `snakemake` DAG for a small case: CALPHAD → CFD → ML → report | R01 |
-| **W48** | ICME end-to-end | `make all` + provenance manifest (hash, solver versions); **E11 complete** | R01, R31 |
-| **W49** | Packaging | `metalkit` ready for PyPI/conda, `libthermo` ready for fpm registry, mkdocs+FORD docs | R06, R13 |
-| **W50** | v1.0.0 release | Tag `v1.0.0`, Zenodo DOI, CI green on 2 OSes, 1 upstream PR accepted | R07 |
-| **W51** | Preprint + site | Preprint draft, 12-page project, 12 automatic hero figures | R01 |
-| **W52** | **Final** | Successful reproduction from clean state, publish, CV matrix, year-long retrospective | R31 |
+| W | Case | Sprint | Concrete deliverable | Ref | Evidence |
+|---|---|---|---|---|---|
+| **W40** | C10 | Phase kinetics | JMAK + Koistinen–Marburger property table with uncertainty | R26 | A |
+| **W41** | C10 | FEM + Oyane damage | Thermal–phase–stress coupling, V-notch damage map, threshold sensitivity | Y2R08 | A + B |
+| **W42** | C10 | Mesh + digitisation | Mesh convergence, digitised distortion benchmark with separate uncertainty | Y2R07 | B |
+| **W43** | C10 | Inverse design case report | Surrogate vs full model error, distortion-vs-hardness Pareto front, "not certified life" caveat, `c10` tag | Y2R07, R26 | A + B |
+| **W44** | C11 | H2 fatigue reproduction | ANN + RF on public D07 data, commit hash pinned, original split kept | Y2R13, D07 | A |
+| **W45** | C11 | Interpolation stress test | Unseen-pressure degradation reported, conformal bands, Paris-law comparator | Y2R13, R03 | A |
+| **W46** | C11 | ICME DAG | Snakemake/Prefect chain, provenance manifest, `make all`, full-physics re-check | R01, R31 | A |
+| **W47** | C11 | Case report | Per-grade parity plots, integrity caveat, not a fitness-for-service certificate, `c11` tag | Y2R13, R01 | A |
+| **W48** | C12 | Evidence audit | Table of reproduced vs external numbers for C01–C11, V&V audit against R31 | R31, R05, Y2R12 | A |
+| **W49** | C12 | Bibliography + figures | Complete `JOURNALS.md` checklist, `references.bib`, script-regenerated figures | R07, R01 | A |
+| **W50** | C12 | `v1.0.0` release | Tag, Zenodo DOI, CI green on 2 OSes, 12 paper-format case READMEs | R07, R31 | A |
+| **W51** | C12 | Preprint + site | Cross-case article draft, portfolio site regenerated by script | R01, R05 | A |
+| **W52** | — | **G4 / Final** | Clean-state third-party reproduction, publish, CV skill-evidence matrix, year-long retrospective, `c12` tag | R31 | — |
+
+**Case tags** `c01`–`c12` are created only after the six mandatory README sections
+in [`CASES.md`](CASES.md) §7 are complete. Review weeks (W13, W26, W39, W52)
+double as slip buffers — do not use them to add features.
 
 ---
 

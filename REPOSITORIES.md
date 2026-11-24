@@ -1,29 +1,50 @@
-# Repository map — 12 epic repositories
+# Repository map — 12 industrial case repositories
 
-The 52 weekly sprints are grouped into **12 repositories**, one per epic. Each
-weekly deliverable is a tag `wNN` inside its epic repository, not a separate
-repository. This keeps the GitHub count manageable while preserving the weekly
-cadence.
+> Version 2.0 · case-driven revision · 24 November 2026.
+> Authoritative case specifications: [`CASES.md`](CASES.md).
+> Journal download list: [`JOURNALS.md`](JOURNALS.md).
+> All artefacts are in **English**. Codes (`W01`–`W104`, `C01`–`C12`,
+> `E01`–`E12`, `R01`–`R31`, `Y2R01`–`Y2R16`, `D01`–`D08`) stay verbatim.
 
-> All artefacts are in **English**. Codes (`W01`–`W52`, `E01`–`E12`, `R16`, ...),
-> paths, package names and citations stay verbatim.
+## Principle
+
+The 52 weekly sprints of Year 1 are grouped into **12 repositories, one per
+industrial case**. Each weekly deliverable is a tag `wNN` inside its repository,
+not a separate repository. Year 2 (`W53`–`W104`) reuses the **same 12
+repositories** for 12 further cases (`Y2-C01`–`Y2-C12`); no new repository set is
+created.
+
+Every repository README now contains six mandatory sections: **Industrial
+problem**, **Data (no plant data)**, **Tool chain**, **Journal references**,
+**Validation & claims**, **Limitations**. See `CASES.md` §7.
 
 ## Mapping
 
-| Folder | Suggested GitHub repository | Sprints | Focus | Depends on | Status |
-|---|---|---|---|---|---|
-| `e01-infra-toolchain` | `metallurgy-infra-toolchain` | W01–W04 | `metalkit`, `libthermo`, environment, CI | — | Implemented locally |
-| `e02-data-lake-quality-gate` | `metallurgy-data-lake` | W05–W08 | Loaders, schemas, units, data quality report | E01 | Folder seeded |
-| `e03-fortran-solver-core` | `metallurgy-fortran-solver` | W09–W13 | 1D solver, MMS, Stefan, enthalpy–porosity | E01, R16 | Folder seeded |
-| `e04-matbench-benchmark` | `metallurgy-matbench` | W14–W17 | Official MatBench splits and baselines | E01, E02, R08 | Folder seeded |
-| `e05-calphad-mechanical-properties` | `metallurgy-calphad-ml` | W18–W22 | CALPHAD features, steel properties, UQ | E02, E04 | Folder seeded |
-| `e06-steel-defect-cv` | `metallurgy-defect-cv` | W23–W26 | Defect segmentation, per-class Dice | E01 | Folder seeded |
-| `e07-cfd-macrosegregation` | `metallurgy-cfd-macrosegregation` | W27–W35 | 2D FVM, SIMPLE, MPI, cross-code | E03, R16, R17 | Folder seeded |
-| `e08-phase-field-microstructure` | `metallurgy-phase-field` | W36–W39 | Grain growth, dendrites, coupling | E07 | Folder seeded |
-| `e09-lpbf-melt-pool-am-bench` | `metallurgy-lpbf-am-bench` | W40–W44 | Melt pool, NIST AM-Bench validation | E07 | Folder seeded |
-| `e10-heat-treatment-inverse-design` | `metallurgy-heat-treatment` | W45–W46 | Surrogate, Pareto front | E05, E07/E09 | Folder seeded |
-| `e11-icme-end-to-end` | `metallurgy-icme-pipeline` | W47–W48 | One-command DAG, provenance manifest | E02–E10, R01 | Folder seeded |
-| `e12-release-paper-portfolio` | `metallurgy-portfolio-site` | W49–W52 | `v1.0.0`, DOI, preprint, site | All | Folder seeded |
+| Folder | Suggested GitHub repository | Case | Industrial problem | Y1 weeks | Y2 weeks | Evidence | Depends on | Status |
+|---|---|---|---|---|---|---|---|---|
+| `e01-infra-toolchain` | `metallurgy-infra-toolchain` | C01 | Reproducibility of published steel-property models | W01–W04 | W53–W56 | A | — | Implemented locally (`w01`–`w04`) |
+| `e02-data-lake-quality-gate` | `metallurgy-data-lake` | C02 | Faulty quality-inspection records in a plate mill | W05–W08 | W57–W60 | A | E01, D01, D02 | Folder seeded |
+| `e03-fortran-solver-core` | `metallurgy-fortran-solver` | C03 | Shrinkage / hot tearing in a cast strand | W09–W12 | W61–W64 | A | E01, R16, R17 | Folder seeded |
+| `e04-matbench-benchmark` | `metallurgy-matbench` | C04 | Composition screening before lab trials | W14–W17 | W66–W69 | A | E01, E02, R08, D04 | Folder seeded |
+| `e05-calphad-mechanical-properties` | `metallurgy-calphad-ml` | C05 | BOF endpoint, BF silicon, EAF foaming, steel fatigue | W18–W21 | W70–W73 | A + B | E02, E04, D05 | Folder seeded |
+| `e06-steel-defect-cv` | `metallurgy-defect-cv` | C06 | Surface defects on a hot-rolling line | W22–W25 | W74–W77 | A | E01, D02, D03 | Folder seeded |
+| `e07-cfd-macrosegregation` | `metallurgy-cfd-macrosegregation` | C07 | Centre segregation & inclusion bands in casting | W27–W30 | W79–W82 | A + B | E03, R16, R17 | Folder seeded |
+| `e08-phase-field-microstructure` | `metallurgy-phase-field` | C08 | Grain morphology / dendrite control | W31–W34 | W83–W86 | A | E07, R22 | Folder seeded |
+| `e09-lpbf-melt-pool-am-bench` | `metallurgy-lpbf-am-bench` | C09 | Keyhole porosity & in-situ LPBF defect detection | W35–W38 | W87–W90 | A | E03, R30, D06 | Folder seeded |
+| `e10-heat-treatment-inverse-design` | `metallurgy-heat-treatment` | C10 | Quench distortion & cracking of large forgings | W40–W43 | W92–W95 | A + B | E05, E07 | Folder seeded |
+| `e11-icme-end-to-end` | `metallurgy-icme-pipeline` | C11 | Hydrogen-assisted fatigue of API 5L pipelines | W44–W47 | W96–W99 | A | E02–E10, D07 | Folder seeded |
+| `e12-release-paper-portfolio` | `metallurgy-portfolio-site` | C12 | Cross-case evidence audit, DOI and public release | W48–W51 | W100–W103 | A | All | Folder seeded |
+
+**Review / slip weeks:** W13, W26, W39, W52 and W65, W78, W91, W104.
+
+### Why the folder names stayed
+
+Folder names are tool-oriented homes, not case titles. A repository named
+`metallurgy-fortran-solver` can hold the solver **and** the industrial case it
+solves, and the dependency graph stays readable (`E07` depends on `E03`).
+Renaming 12 prepared folders would break this file, the push checklist and the
+`w01`–`w04` history without adding value. If case-oriented GitHub names are
+preferred, this table is the single place to change them before `git init`.
 
 ## Dependency flow
 
@@ -34,25 +55,42 @@ E01 ──► E02 ──► E04 ──► E05 ──► E10 ──► E11 ──
                  └──► E09 ──► E10
 ```
 
-E01 is the only repository with code today. Cross-repository dependencies will
-be handled with pinned package versions or git dependencies — never by copying
-source between repositories.
+E01 is the only repository with code today. Cross-repository dependencies use
+pinned package versions or git dependencies — never copied source.
 
 ## What each repository contains
 
-Every folder already has:
-
-- `README.md` — purpose, sprint range, deliverables, status, dependencies
+- `README.md` — case-driven specification with a mandatory `## Journal references`
+  section (3–11 citations, each stating what it validates)
 - `LICENSE` — MIT
 - `CITATION.cff` — software citation metadata
 - `CHANGELOG.md` — release history
 - `.gitignore` — Python/Fortran builds, local environments, generated outputs
 - Domain folders (`src/`, `tests/`, `data/`, `cases/`, `docs/`, `benchmarks/`, ...)
-  appropriate to that epic
 
-E01 additionally contains the workspace templates: sprint note (`docs/sprints/wNN.md`),
-V&V report (`docs/vv_template.md`) and model card (`docs/model_card.md`). Copy
-them into another repository when that epic starts.
+E01 additionally holds the shared workspace templates: sprint note
+(`docs/sprints/wNN.md`), V&V report (`docs/vv_template.md`) and model card
+(`docs/model_card.md`). Copy them into another repository when its case starts.
+
+## Journal references per repository
+
+| Case | Reference IDs | Where to get them |
+|---|---|---|
+| C01 | R07, R08, R31, Y2R12, D01, D04 | `JOURNALS.md` §4.1 |
+| C02 | R07, R09, Y2R12, D01, D02 | `JOURNALS.md` §4.1 / §4.2 |
+| C03 | R16, R17, R19, R20, R31 | `JOURNALS.md` §4.1 |
+| C04 | R02, R04, R05, R06, R07, R08, D04, D08 | `JOURNALS.md` §4.1 |
+| C05 | R09–R15, Y2R01, Y2R02, Y2R03, Y2R12, D05 | `JOURNALS.md` §4.2 / §4.3 |
+| C06 | Y2R11, Y2R14, D02, D03 | `JOURNALS.md` §4.2 |
+| C07 | R16, R17, R18, R20, R21, R31, Y2R04, Y2R05, Y2R06, Y2R16 | `JOURNALS.md` §4.1 / §4.2 |
+| C08 | R21, R22, R23, R24, R26 | `JOURNALS.md` §4.2 / §4.3 |
+| C09 | R27, R28, R29, R30, Y2R09, Y2R10, Y2R15, D06 | `JOURNALS.md` §4.2 |
+| C10 | R26, Y2R07, Y2R08 | `JOURNALS.md` §4.3 |
+| C11 | R01, R03, R31, Y2R13, D07 | `JOURNALS.md` §4.1 / §4.3 |
+| C12 | R01, R05, R07, R31, Y2R12 | `JOURNALS.md` §4.1 / §4.3 |
+
+`papers/references.bib` in E12 holds the complete BibTeX set. **Publisher PDFs
+are never committed** — see `JOURNALS.md` §1 and §7.
 
 ## Push checklist — repeat per repository
 
@@ -63,7 +101,7 @@ git init
 git branch -M main
 git remote add origin https://github.com/<your-user>/<suggested-repo-name>.git
 git add .
-git commit -m "Initial import: Wxx–Wyy"
+git commit -m "Initial import: Cxx · Wxx–Wyy"
 git push -u origin main
 ```
 
@@ -74,23 +112,28 @@ Then, for each completed sprint inside that repository:
 3. Add one new artefact and one README paragraph.
 4. Write `docs/sprints/wNN.md`.
 5. Tag the sprint: `git tag wNN && git push --tags`.
+6. At case completion, tag `cNN` only after all six README sections are present.
 
 ## Year 2
 
-The twelve real industrial cases in [`YEAR2_PLAN.md`](YEAR2_PLAN.md) reuse these
-same 12 repositories. Week tags continue as `w53`–`w104`; each completed case
-also receives a case tag `c01`–`c12` in its primary repository. No additional
-repositories are created for Year 2.
+[`YEAR2_PLAN.md`](YEAR2_PLAN.md) documents 12 further industrial cases
+(`Y2-C01`–`Y2-C12`, `W53`–`W104`) with evidence levels, gates and 16 verified
+references `Y2R01`–`Y2R16`. Week tags continue `w53`–`w104`; no additional
+repositories are created.
 
 ## Rules
 
-- **12 repositories, not 52.** A week is a tag inside an epic repository.
-- The workspace root keeps `GRAND_PLAN.md`, `WEEKLY_PLAN.md`,
-  `portfolio-grand-plan.html` and this file. Those are planning artefacts, not
-  a GitHub repository.
-- Root Git history is preserved, including tags `w01`–`w04` from W01–W04.
-  The 12 repository folders are ignored by root Git; they are intentionally not
-  initialised yet.
-- Do not commit API keys, raw downloaded datasets, or manually edited figures.
+- **12 repositories, not 52.** A week is a tag inside a case repository.
+- **No plant data.** Only open datasets and credible journals; A/B evidence
+  levels and the B-level disclaimer are mandatory (`CASES.md` §1).
+- **Every repository cites journals.** Minimum 3 entries, each with an explicit
+  statement of which number or law it validates.
+- The workspace root keeps `CASES.md`, `JOURNALS.md`, `GRAND_PLAN.md`,
+  `WEEKLY_PLAN.md`, `YEAR2_PLAN.md`, `portfolio-grand-plan.html` and this file.
+  Those are planning artefacts, not a GitHub repository.
+- Root Git history is preserved, including tags `w01`–`w04`. The 12 repository
+  folders are ignored by root Git and intentionally not initialised yet.
+- Do not commit API keys, raw downloaded datasets, publisher PDFs, or manually
+  edited figures.
 - Every number in a report needs provenance: dataset/checksum, journal DOI, or
   analytical benchmark with an error estimate.

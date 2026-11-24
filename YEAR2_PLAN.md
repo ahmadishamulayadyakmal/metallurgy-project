@@ -3,6 +3,35 @@
 > Version 1.0 · 24 November 2026 · covers `W53`–`W104` (the 52 weeks after Year 1)
 > Companion to `GRAND_PLAN.md` and `WEEKLY_PLAN.md`. All artefacts are in **English**.
 
+> ## ⚠ Revision notice — v2.0 case-driven restructuring (24 November 2026)
+>
+> The **whole** portfolio is now case-driven, not just Year 2.
+> **[`CASES.md`](CASES.md)** is authoritative and maps Year 1 (`W01`–`W52`) onto
+> 12 industrial cases `C01`–`C12`, one per repository.
+> **[`JOURNALS.md`](JOURNALS.md)** is the detailed manual download list for every
+> cited journal and dataset.
+>
+> To avoid ID collisions, the twelve cases in **this** document are referred to
+> as **`Y2-C01` … `Y2-C12`** elsewhere in the portfolio, while this document
+> writes them as `C01`–`C12`. They are the **second wave** of the same case-driven
+> portfolio and reuse the same 12 repositories — no new repository set.
+>
+> Two changes apply throughout this document:
+>
+> 1. **No plant data, including here.** The evidence policy in `CASES.md` §1 is
+>    global. Every B-level case below reproduces the **method** on open data or
+>    digitised published figures and must carry the exact B-level disclaimer.
+>    No case claims plant validation.
+> 2. **Journal references per case.** Each case card below already names its
+>    `Y2Rxx` references; the owning repository README must additionally carry a
+>    `## Journal references` section with >= 3 IDs, each stating which number or
+>    law it validates. Full citations, DOIs and download links are in
+>    `JOURNALS.md` §4.2–§4.3.
+>
+> The §9 starting rule ("do not begin C01 until Year 1 gate G2 has passed") is
+> still valid, with the clarification that Year 1 now ends with gate G4 after
+> case C12.
+
 ## 0. Intent
 
 Year 1 builds the pipeline; Year 2 **uses it on real metallurgical problems**.

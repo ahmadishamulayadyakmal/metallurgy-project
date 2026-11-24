@@ -1,3 +1,18 @@
+# Each numbered folder is a FUTURE GitHub repository. Root Git only tracks
+# workspace-level planning documents; subrepos are initialised when pushed.
+/e01-infra-toolchain/
+/e02-data-lake-quality-gate/
+/e03-fortran-solver-core/
+/e04-matbench-benchmark/
+/e05-calphad-mechanical-properties/
+/e06-steel-defect-cv/
+/e07-cfd-macrosegregation/
+/e08-phase-field-microstructure/
+/e09-lpbf-melt-pool-am-bench/
+/e10-heat-treatment-inverse-design/
+/e11-icme-end-to-end/
+/e12-release-paper-portfolio/
+
 # Python
 __pycache__/
 *.py[cod]
@@ -13,17 +28,6 @@ venv/
 # Conda / pixi
 .pixi/
 envs/
-
-# DVC-managed data (raw files live in DVC remote, not Git)
-data/raw/*
-!data/raw/.gitkeep
-*.dvc/cache/
-.dvc/tmp/
-
-# Generated outputs — regenerate with `just figures`
-figures/*.png
-figures/*.svg
-docs/site/
 
 # Secrets
 .env

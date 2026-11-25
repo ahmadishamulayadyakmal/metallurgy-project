@@ -58,19 +58,43 @@ E01 ──► E02 ──► E04 ──► E05 ──► E10 ──► E11 ──
 E01 is the only repository with code today. Cross-repository dependencies use
 pinned package versions or git dependencies — never copied source.
 
-## What each repository contains
+## Standard repository layout (all 12 folders)
+
+Every folder is prepared with the same GitHub starter skeleton. Domain folders
+are kept as-is; only the shared files were added or normalised on 25 November
+2026.
+
+```
+eNN-case-folder/
+├── .github/
+│   ├── ISSUE_TEMPLATE/sprint.md      sprint contract issue
+│   ├── PULL_REQUEST_TEMPLATE.md      evidence + DoD checklist
+│   └── workflows/ci.yml              starter CI (hygiene + tests when present)
+├── .gitignore                        builds, environments, raw data, secrets
+├── CHANGELOG.md                      release / sprint history
+├── CITATION.cff                      software citation metadata
+├── CONTRIBUTING.md                   branch, PR, tag and evidence rules
+├── LICENSE                           MIT
+├── README.md                         six mandatory case sections
+├── docs/
+│   ├── index.md                      local documentation guide
+│   ├── model_card.md                 model card template
+│   ├── sprints/wNN.md                sprint note template
+│   └── vv_template.md                V&V report template
+└── src/ · tests/ · data/ · cases/ · benchmarks/ · notebooks/ · figures/ · ...
+    (domain folders differ by case and are never created just to fill the tree)
+```
 
 - `README.md` — case-driven specification with a mandatory `## Journal references`
-  section (3–11 citations, each stating what it validates)
-- `LICENSE` — MIT
-- `CITATION.cff` — software citation metadata
-- `CHANGELOG.md` — release history
-- `.gitignore` — Python/Fortran builds, local environments, generated outputs
-- Domain folders (`src/`, `tests/`, `data/`, `cases/`, `docs/`, `benchmarks/`, ...)
-
-E01 additionally holds the shared workspace templates: sprint note
-(`docs/sprints/wNN.md`), V&V report (`docs/vv_template.md`) and model card
-(`docs/model_card.md`). Copy them into another repository when its case starts.
+  section (3–11 citations, each stating what it validates).
+- E01 keeps its full Python + Fortran CI matrix and its real code. E02–E12 use
+  the starter workflow, which checks the six README sections, `CITATION.cff`
+  and runs `pytest` only when `tests/test_*.py` exists.
+- All 12 READMEs link to `CASES.md`, `JOURNALS.md` and `REPOSITORIES.md` through
+  absolute URLs of the planning repository. The old `../` links would break as
+  soon as a folder became its own GitHub repository.
+- Only E01 has sprint notes W01–W04. The other repositories contain the `wNN`
+  template, copied to the real week number when the sprint starts.
 
 ## Journal references per repository
 
@@ -104,6 +128,11 @@ git add .
 git commit -m "Initial import: Cxx · Wxx–Wyy"
 git push -u origin main
 ```
+
+The starter skeleton (`.github/`, `CONTRIBUTING.md`, `docs/` templates) is
+already in every folder — do not recreate it. The folders are still **not**
+Git repositories; `git init` here is the first step that turns one of them into
+a real repository.
 
 The workspace root follows the same pattern once, on branch `main`, and is
 pushed with `git push -u origin main && git push --tags`; it carries tags

@@ -85,11 +85,18 @@ D:/Github/Metallurgy Project/
 └── e01-infra-toolchain/ … e12-release-paper-portfolio/
 ```
 
-Each repository folder has its own `README.md` (with a mandatory
-`## Journal references` section), `LICENSE`, `CITATION.cff`, `CHANGELOG.md` and
-`.gitignore`. Root Git history, including tags `w01`–`w04`, is preserved and
-pushed to `main`; the 12 future repository folders are ignored by root Git and
-are published separately as their own repositories.
+Each repository folder now carries the same GitHub starter skeleton:
+`README.md` (six mandatory sections), `LICENSE`, `CITATION.cff`, `CHANGELOG.md`,
+`.gitignore`, `CONTRIBUTING.md`, `.github/` (sprint issue, PR template, starter
+CI) and `docs/` (index, sprint note, V&V and model card templates). Domain
+folders such as `src/`, `tests/`, `data/`, `cases/` and `benchmarks/` differ by
+case. The full tree and the per-repository push checklist are in
+[`REPOSITORIES.md`](REPOSITORIES.md).
+
+Root Git history, including tags `w01`–`w04`, is preserved and pushed to
+`main`; the 12 future repository folders are ignored by root Git and are
+published separately as their own repositories. They are intentionally not
+`git init`-ed yet — the folder structure is ready, the Git step is yours.
 
 ## Tool stack actually exercised
 

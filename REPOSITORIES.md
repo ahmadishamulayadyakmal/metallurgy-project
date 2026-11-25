@@ -22,18 +22,18 @@ problem**, **Data (no plant data)**, **Tool chain**, **Journal references**,
 
 | Folder | GitHub repository (solution-oriented) | Case | Industrial problem | Y1 weeks | Y2 weeks | Evidence | Depends on | Status |
 |---|---|---|---|---|---|---|---|---|
-| `e01-infra-toolchain` | `reproducible-steel-models` | C01 | Reproducibility of published steel-property models | W01–W04 | W53–W56 | A | — | Implemented locally (`w01`–`w04`) |
-| `e02-data-lake-quality-gate` | `steel-data-quality-gate` | C02 | Faulty quality-inspection records in a plate mill | W05–W08 | W57–W60 | A | E01, D01, D02 | Folder seeded |
-| `e03-fortran-solver-core` | `verified-cast-solidification` | C03 | Shrinkage / hot tearing in a cast strand | W09–W12 | W61–W64 | A | E01, R16, R17 | Folder seeded |
-| `e04-matbench-benchmark` | `alloy-screening-benchmark` | C04 | Composition screening before lab trials | W14–W17 | W66–W69 | A | E01, E02, R08, D04 | Folder seeded |
-| `e05-calphad-mechanical-properties` | `steelmaking-soft-sensors` | C05 | BOF endpoint, BF silicon, EAF foaming, steel fatigue | W18–W21 | W70–W73 | A + B | E02, E04, D05 | Folder seeded |
-| `e06-steel-defect-cv` | `steel-defect-segmentation` | C06 | Surface defects on a hot-rolling line | W22–W25 | W74–W77 | A | E01, D02, D03 | Folder seeded |
-| `e07-cfd-macrosegregation` | `casting-segregation-cfd` | C07 | Centre segregation & inclusion bands in casting | W27–W30 | W79–W82 | A + B | E03, R16, R17 | Folder seeded |
-| `e08-phase-field-microstructure` | `phase-field-grain-growth` | C08 | Grain morphology / dendrite control | W31–W34 | W83–W86 | A | E07, R22 | Folder seeded |
-| `e09-lpbf-melt-pool-am-bench` | `lpbf-keyhole-digital-twin` | C09 | Keyhole porosity & in-situ LPBF defect detection | W35–W38 | W87–W90 | A | E03, R30, D06 | Folder seeded |
-| `e10-heat-treatment-inverse-design` | `quench-distortion-optimizer` | C10 | Quench distortion & cracking of large forgings | W40–W43 | W92–W95 | A + B | E05, E07 | Folder seeded |
-| `e11-icme-end-to-end` | `hydrogen-fatigue-icme` | C11 | Hydrogen-assisted fatigue of API 5L pipelines | W44–W47 | W96–W99 | A | E02–E10, D07 | Folder seeded |
-| `e12-release-paper-portfolio` | `metallurgy-evidence-audit` | C12 | Cross-case evidence audit, DOI and public release | W48–W51 | W100–W103 | A | All | Folder seeded |
+| `e01-infra-toolchain` | `reproducible-steel-models` | C01 | Reproducibility of published steel-property models | W01–W04 | W53–W56 | A | — | Pushed; code + sprints W01–W04 |
+| `e02-data-lake-quality-gate` | `steel-data-quality-gate` | C02 | Faulty quality-inspection records in a plate mill | W05–W08 | W57–W60 | A | E01, D01, D02 | Pushed to GitHub |
+| `e03-fortran-solver-core` | `verified-cast-solidification` | C03 | Shrinkage / hot tearing in a cast strand | W09–W12 | W61–W64 | A | E01, R16, R17 | Pushed to GitHub |
+| `e04-matbench-benchmark` | `alloy-screening-benchmark` | C04 | Composition screening before lab trials | W14–W17 | W66–W69 | A | E01, E02, R08, D04 | Pushed to GitHub |
+| `e05-calphad-mechanical-properties` | `steelmaking-soft-sensors` | C05 | BOF endpoint, BF silicon, EAF foaming, steel fatigue | W18–W21 | W70–W73 | A + B | E02, E04, D05 | Pushed to GitHub |
+| `e06-steel-defect-cv` | `steel-defect-segmentation` | C06 | Surface defects on a hot-rolling line | W22–W25 | W74–W77 | A | E01, D02, D03 | Pushed to GitHub |
+| `e07-cfd-macrosegregation` | `casting-segregation-cfd` | C07 | Centre segregation & inclusion bands in casting | W27–W30 | W79–W82 | A + B | E03, R16, R17 | Pushed to GitHub |
+| `e08-phase-field-microstructure` | `phase-field-grain-growth` | C08 | Grain morphology / dendrite control | W31–W34 | W83–W86 | A | E07, R22 | Pushed to GitHub |
+| `e09-lpbf-melt-pool-am-bench` | `lpbf-keyhole-digital-twin` | C09 | Keyhole porosity & in-situ LPBF defect detection | W35–W38 | W87–W90 | A | E03, R30, D06 | Pushed to GitHub |
+| `e10-heat-treatment-inverse-design` | `quench-distortion-optimizer` | C10 | Quench distortion & cracking of large forgings | W40–W43 | W92–W95 | A + B | E05, E07 | Pushed to GitHub |
+| `e11-icme-end-to-end` | `hydrogen-fatigue-icme` | C11 | Hydrogen-assisted fatigue of API 5L pipelines | W44–W47 | W96–W99 | A | E02–E10, D07 | Pushed to GitHub |
+| `e12-release-paper-portfolio` | `metallurgy-evidence-audit` | C12 | Cross-case evidence audit, DOI and public release | W48–W51 | W100–W103 | A | All | Pushed to GitHub |
 
 The GitHub names were changed on 25 November 2026 from tool-oriented labels to
 **solution-oriented** labels: each name states the deliverable a reviewer is
@@ -51,7 +51,8 @@ such as `e03-fortran-solver-core` holds the solver **and** the case it solves,
 and the dependency graph stays readable (`E07` depends on `E03`). Renaming 12
 prepared folders would break this file, the push checklist and the `w01`–`w04`
 history without adding value. The GitHub name is the public-facing solution
-label; this table is the single place where the two are mapped before `git init`.
+label; this table is the single place where the two are mapped. All 12 folders
+are now initialised as independent Git repositories and pushed to GitHub.
 
 ## Dependency flow
 
@@ -141,20 +142,21 @@ cd "D:/Github/Metallurgy Project/eNN-repository-folder"
 
 git init
 git branch -M main
-git remote add origin https://github.com/<your-user>/<suggested-repo-name>.git
+git remote add origin git@github.com:ahmadishamulayadyakmal/<suggested-repo-name>.git
 git add .
 git commit -m "Initial import: Cxx · Wxx–Wyy"
 git push -u origin main
 ```
 
 The starter skeleton (`.github/`, `CONTRIBUTING.md`, `docs/` templates) is
-already in every folder — do not recreate it. The folders are still **not**
-Git repositories; `git init` here is the first step that turns one of them into
-a real repository.
+already in every folder — do not recreate it. This checklist documents the
+initial import that was completed on 25 November 2026: all 12 folders are now
+Git repositories on `main` with an SSH `origin`, pushed to GitHub. Use SSH, not
+HTTPS, on this Windows host — the local proxy returns 502 for `github.com:443`.
 
-The workspace root follows the same pattern once, on branch `main`, and is
-pushed with `git push -u origin main && git push --tags`; it carries tags
-`w01`–`w04` and no case code.
+The workspace root followed the same pattern, on branch `main`, with
+`git push -u origin main && git push --tags`; it carries tags `w01`–`w04` and no
+case code.
 
 Then, for each completed sprint inside that repository:
 
@@ -187,9 +189,9 @@ repositories are created.
   `metallurgy-project` and is only renamed if the user decides to rename it
   on GitHub.
 - Root Git history is preserved and pushed to `main`, including tags
-  `w01`–`w04`. The 12 repository folders are ignored by root Git and
-  intentionally not initialised yet; each is published separately using the
-  push checklist above.
+  `w01`–`w04`. The 12 repository folders are ignored by root Git; each is now
+  an independent Git repository published separately using the push checklist
+  above.
 - Do not commit API keys, raw downloaded datasets, publisher PDFs, or manually
   edited figures.
 - Every number in a report needs provenance: dataset/checksum, journal DOI, or

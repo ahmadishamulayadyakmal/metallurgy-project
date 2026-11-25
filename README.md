@@ -69,8 +69,8 @@ Review / slip weeks: W13, W26, W39, W52 (and W65, W78, W91, W104 in Year 2).
 
 This directory is the **workspace root** and is itself published on GitHub as a
 single **planning repository**. It holds only the planning documents and the
-root Git history. Each numbered folder is one **future GitHub repository**,
-prepared but not initialised:
+root Git history. Each numbered folder is now its **own GitHub repository**,
+initialised and pushed:
 
 ```
 D:/Github/Metallurgy Project/
@@ -96,9 +96,10 @@ and `benchmarks/` differ by case. The full tree and the per-repository push
 checklist are in [`REPOSITORIES.md`](REPOSITORIES.md).
 
 Root Git history, including tags `w01`–`w04`, is preserved and pushed to
-`main`; the 12 future repository folders are ignored by root Git and are
-published separately as their own repositories. They are intentionally not
-`git init`-ed yet — the folder structure is ready, the Git step is yours.
+`main`; the 12 case folders are ignored by root Git and are published
+separately as their own repositories. Each has an SSH `origin` on GitHub, so
+GitHub Desktop can add the existing local folder directly — no clone into the
+same path is needed.
 
 ## Tool stack actually exercised
 

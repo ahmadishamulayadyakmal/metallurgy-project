@@ -1,6 +1,17 @@
-# The workspace root is published on GitHub as a single planning repository.
-# Each numbered folder is a FUTURE, SEPARATE GitHub repository. Root Git only
-# tracks workspace-level planning documents; subrepos are initialised when pushed.
+# The workspace root is the public portfolio index.
+# Each numbered folder is an independent case repository.
+
+# Private planning and tracking: local workspace only, never published.
+/LOCAL_PLANNING/
+/CASES.md
+/GRAND_PLAN.md
+/JOURNALS.md
+/REPOSITORIES.md
+/WEEKLY_PLAN.md
+/YEAR2_PLAN.md
+/portfolio-grand-plan.html
+
+# Case repositories are separate Git repositories with their own remotes.
 /e01-infra-toolchain/
 /e02-data-lake-quality-gate/
 /e03-fortran-solver-core/
@@ -30,8 +41,7 @@ venv/
 .pixi/
 envs/
 
-# Downloaded publisher PDFs and private download logs are NEVER committed.
-# See JOURNALS.md section 1 and section 7.
+# Downloaded publisher PDFs and private download logs are never committed.
 papers/pdf/
 papers/LOCAL_CATALOG.md
 data/raw/*

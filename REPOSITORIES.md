@@ -20,31 +20,38 @@ problem**, **Data (no plant data)**, **Tool chain**, **Journal references**,
 
 ## Mapping
 
-| Folder | Suggested GitHub repository | Case | Industrial problem | Y1 weeks | Y2 weeks | Evidence | Depends on | Status |
+| Folder | GitHub repository (solution-oriented) | Case | Industrial problem | Y1 weeks | Y2 weeks | Evidence | Depends on | Status |
 |---|---|---|---|---|---|---|---|---|
-| `e01-infra-toolchain` | `metallurgy-infra-toolchain` | C01 | Reproducibility of published steel-property models | W01–W04 | W53–W56 | A | — | Implemented locally (`w01`–`w04`) |
-| `e02-data-lake-quality-gate` | `metallurgy-data-lake` | C02 | Faulty quality-inspection records in a plate mill | W05–W08 | W57–W60 | A | E01, D01, D02 | Folder seeded |
-| `e03-fortran-solver-core` | `metallurgy-fortran-solver` | C03 | Shrinkage / hot tearing in a cast strand | W09–W12 | W61–W64 | A | E01, R16, R17 | Folder seeded |
-| `e04-matbench-benchmark` | `metallurgy-matbench` | C04 | Composition screening before lab trials | W14–W17 | W66–W69 | A | E01, E02, R08, D04 | Folder seeded |
-| `e05-calphad-mechanical-properties` | `metallurgy-calphad-ml` | C05 | BOF endpoint, BF silicon, EAF foaming, steel fatigue | W18–W21 | W70–W73 | A + B | E02, E04, D05 | Folder seeded |
-| `e06-steel-defect-cv` | `metallurgy-defect-cv` | C06 | Surface defects on a hot-rolling line | W22–W25 | W74–W77 | A | E01, D02, D03 | Folder seeded |
-| `e07-cfd-macrosegregation` | `metallurgy-cfd-macrosegregation` | C07 | Centre segregation & inclusion bands in casting | W27–W30 | W79–W82 | A + B | E03, R16, R17 | Folder seeded |
-| `e08-phase-field-microstructure` | `metallurgy-phase-field` | C08 | Grain morphology / dendrite control | W31–W34 | W83–W86 | A | E07, R22 | Folder seeded |
-| `e09-lpbf-melt-pool-am-bench` | `metallurgy-lpbf-am-bench` | C09 | Keyhole porosity & in-situ LPBF defect detection | W35–W38 | W87–W90 | A | E03, R30, D06 | Folder seeded |
-| `e10-heat-treatment-inverse-design` | `metallurgy-heat-treatment` | C10 | Quench distortion & cracking of large forgings | W40–W43 | W92–W95 | A + B | E05, E07 | Folder seeded |
-| `e11-icme-end-to-end` | `metallurgy-icme-pipeline` | C11 | Hydrogen-assisted fatigue of API 5L pipelines | W44–W47 | W96–W99 | A | E02–E10, D07 | Folder seeded |
-| `e12-release-paper-portfolio` | `metallurgy-portfolio-site` | C12 | Cross-case evidence audit, DOI and public release | W48–W51 | W100–W103 | A | All | Folder seeded |
+| `e01-infra-toolchain` | `reproducible-steel-models` | C01 | Reproducibility of published steel-property models | W01–W04 | W53–W56 | A | — | Implemented locally (`w01`–`w04`) |
+| `e02-data-lake-quality-gate` | `steel-data-quality-gate` | C02 | Faulty quality-inspection records in a plate mill | W05–W08 | W57–W60 | A | E01, D01, D02 | Folder seeded |
+| `e03-fortran-solver-core` | `verified-cast-solidification` | C03 | Shrinkage / hot tearing in a cast strand | W09–W12 | W61–W64 | A | E01, R16, R17 | Folder seeded |
+| `e04-matbench-benchmark` | `alloy-screening-benchmark` | C04 | Composition screening before lab trials | W14–W17 | W66–W69 | A | E01, E02, R08, D04 | Folder seeded |
+| `e05-calphad-mechanical-properties` | `steelmaking-soft-sensors` | C05 | BOF endpoint, BF silicon, EAF foaming, steel fatigue | W18–W21 | W70–W73 | A + B | E02, E04, D05 | Folder seeded |
+| `e06-steel-defect-cv` | `steel-defect-segmentation` | C06 | Surface defects on a hot-rolling line | W22–W25 | W74–W77 | A | E01, D02, D03 | Folder seeded |
+| `e07-cfd-macrosegregation` | `casting-segregation-cfd` | C07 | Centre segregation & inclusion bands in casting | W27–W30 | W79–W82 | A + B | E03, R16, R17 | Folder seeded |
+| `e08-phase-field-microstructure` | `phase-field-grain-growth` | C08 | Grain morphology / dendrite control | W31–W34 | W83–W86 | A | E07, R22 | Folder seeded |
+| `e09-lpbf-melt-pool-am-bench` | `lpbf-keyhole-digital-twin` | C09 | Keyhole porosity & in-situ LPBF defect detection | W35–W38 | W87–W90 | A | E03, R30, D06 | Folder seeded |
+| `e10-heat-treatment-inverse-design` | `quench-distortion-optimizer` | C10 | Quench distortion & cracking of large forgings | W40–W43 | W92–W95 | A + B | E05, E07 | Folder seeded |
+| `e11-icme-end-to-end` | `hydrogen-fatigue-icme` | C11 | Hydrogen-assisted fatigue of API 5L pipelines | W44–W47 | W96–W99 | A | E02–E10, D07 | Folder seeded |
+| `e12-release-paper-portfolio` | `metallurgy-evidence-audit` | C12 | Cross-case evidence audit, DOI and public release | W48–W51 | W100–W103 | A | All | Folder seeded |
+
+The GitHub names were changed on 25 November 2026 from tool-oriented labels to
+**solution-oriented** labels: each name states the deliverable a reviewer is
+looking at (reproducibility, quality gate, verified solver, screening, soft
+sensors, segmentation, CFD, microstructure, digital twin, optimizer, ICME
+chain, evidence audit). All 13 names were checked against the GitHub account
+and are available.
 
 **Review / slip weeks:** W13, W26, W39, W52 and W65, W78, W91, W104.
 
 ### Why the folder names stayed
 
-Folder names are tool-oriented homes, not case titles. A repository named
-`metallurgy-fortran-solver` can hold the solver **and** the industrial case it
-solves, and the dependency graph stays readable (`E07` depends on `E03`).
-Renaming 12 prepared folders would break this file, the push checklist and the
-`w01`–`w04` history without adding value. If case-oriented GitHub names are
-preferred, this table is the single place to change them before `git init`.
+Local folder names are still tool-oriented homes, not case titles. A folder
+such as `e03-fortran-solver-core` holds the solver **and** the case it solves,
+and the dependency graph stays readable (`E07` depends on `E03`). Renaming 12
+prepared folders would break this file, the push checklist and the `w01`–`w04`
+history without adding value. The GitHub name is the public-facing solution
+label; this table is the single place where the two are mapped before `git init`.
 
 ## Dependency flow
 
@@ -175,7 +182,10 @@ repositories are created.
 - The workspace root is published on GitHub as a **single planning repository**.
   It keeps `CASES.md`, `JOURNALS.md`, `GRAND_PLAN.md`, `WEEKLY_PLAN.md`,
   `YEAR2_PLAN.md`, `portfolio-grand-plan.html`, `README.md` and this file —
-  planning artefacts only, no case code.
+  planning artefacts only, no case code. The recommended solution-oriented
+  name is `metallurgy-case-portfolio`; the existing remote is still
+  `metallurgy-project` and is only renamed if the user decides to rename it
+  on GitHub.
 - Root Git history is preserved and pushed to `main`, including tags
   `w01`–`w04`. The 12 repository folders are ignored by root Git and
   intentionally not initialised yet; each is published separately using the

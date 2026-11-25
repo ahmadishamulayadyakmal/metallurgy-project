@@ -76,6 +76,11 @@ eNN-case-folder/
 ├── CONTRIBUTING.md                   branch, PR, tag and evidence rules
 ├── LICENSE                           MIT
 ├── README.md                         six mandatory case sections
+├── case/                             the REAL industrial case dossier
+│   ├── README.md                     full case card copied from CASES.md §4
+│   ├── evidence.md                   A/B level, claim boundary, disclaimer
+│   ├── sources.md                    open data + journal IDs with access links
+│   └── week_plan.md                  the four sprints Wxx–Wxx from WEEKLY_PLAN.md
 ├── docs/
 │   ├── index.md                      local documentation guide
 │   ├── model_card.md                 model card template
@@ -90,6 +95,12 @@ eNN-case-folder/
 - E01 keeps its full Python + Fortran CI matrix and its real code. E02–E12 use
   the starter workflow, which checks the six README sections, `CITATION.cff`
   and runs `pytest` only when `tests/test_*.py` exists.
+- Each `case/` folder makes the repository self-contained: the full real
+  industrial case (problem, why it happens, open data, tool chain, what each
+  reference validates, deliverables, validation, acceptance), the exact A/B
+  claim boundary, the source manifest and the four-week plan. These are derived
+  from `CASES.md` §4, `JOURNALS.md` §4 and `WEEKLY_PLAN.md` §3 — those planning
+  documents remain authoritative if a case card changes.
 - All 12 READMEs link to `CASES.md`, `JOURNALS.md` and `REPOSITORIES.md` through
   absolute URLs of the planning repository. The old `../` links would break as
   soon as a folder became its own GitHub repository.

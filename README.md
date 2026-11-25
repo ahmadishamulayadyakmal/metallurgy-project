@@ -88,10 +88,12 @@ D:/Github/Metallurgy Project/
 Each repository folder now carries the same GitHub starter skeleton:
 `README.md` (six mandatory sections), `LICENSE`, `CITATION.cff`, `CHANGELOG.md`,
 `.gitignore`, `CONTRIBUTING.md`, `.github/` (sprint issue, PR template, starter
-CI) and `docs/` (index, sprint note, V&V and model card templates). Domain
-folders such as `src/`, `tests/`, `data/`, `cases/` and `benchmarks/` differ by
-case. The full tree and the per-repository push checklist are in
-[`REPOSITORIES.md`](REPOSITORIES.md).
+CI) and `docs/` (index, sprint note, V&V and model card templates). Each one
+also contains a real `case/` dossier — the full industrial case card, evidence
+boundary, source manifest and four-week plan — so the repository stands alone
+after it is pushed. Domain folders such as `src/`, `tests/`, `data/`, `cases/`
+and `benchmarks/` differ by case. The full tree and the per-repository push
+checklist are in [`REPOSITORIES.md`](REPOSITORIES.md).
 
 Root Git history, including tags `w01`–`w04`, is preserved and pushed to
 `main`; the 12 future repository folders are ignored by root Git and are

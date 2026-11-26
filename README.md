@@ -42,10 +42,10 @@ This portfolio addresses that gap through **12 self-contained, open-data enginee
 
 Case 01 is a complete, end-to-end reference implementation demonstrating the verification standard used across the portfolio:
 
-- **UCI Steel Plates Faults (5 stratified seeds):** Nested-CV ExtraTrees reaches **0.7486 ± 0.0072** exact-match accuracy and **0.8114 ± 0.0164** macro F1 (+5.50 pp accuracy over fixed ExtraTrees).
-- **MatBench `matbench_steels` (5 official folds):** Nested-CV ExtraTrees reaches **77.69 ± 7.21 MPa MAE** and **$R^2 = 0.8581 \pm 0.0398$**, clearing the adoption gate ($\ge 50\%$ MAE reduction vs. train-mean on every fold and mean $R^2 \ge 0.70$).
-- **Uncertainty Quantification:** 90% cross-conformal prediction intervals calibrated strictly on training folds achieve **91.98% ± 3.04%** empirical coverage.
-- **Publication-Style Outputs:** Deterministic Springer-journal-style SVG figures (`Table 1` scorecard and `Fig. 1` 4-panel comparison) generated directly from committed `results/metrics.json`.
+- **UCI Steel Plates Faults (5 stratified seeds, 7-class mutually exclusive):** Soft-voting `ExtraTrees + GradientBoosting` ensemble reaches **0.8185 ± 0.0066** accuracy and **0.8319 ± 0.0119** macro F1 (+6.99 pp over multi-label Nested ExtraTrees).
+- **MatBench `matbench_steels` (5 official folds):** Inner-CV Hybrid Composition + Metallurgical-Descriptor ExtraTrees reaches **77.47 ± 7.46 MPa MAE** and **$R^2 = 0.8588 \pm 0.0404$**, clearing the adoption gate ($\ge 50\%$ MAE reduction vs. train-mean on every fold and mean $R^2 \ge 0.70$).
+- **Adaptive Uncertainty Quantification:** Locally-weighted 90% cross-conformal prediction intervals calibrated strictly on training folds achieve **90.42% ± 5.65%** empirical coverage with a **298.4 MPa** median full width (23.3% tighter than constant-width conformal bands).
+- **Publication-Style Outputs:** Three deterministic Springer-journal-style SVG figures (`Table 1` scorecard, `Fig. 1` 4-panel comparison, and `Fig. 2` parity + residual calibration + 7×7 confusion matrix) generated directly from committed `results/metrics.json`.
 
 ### Quick Start (Reproduce Case 01)
 

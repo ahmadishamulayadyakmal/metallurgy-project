@@ -1,51 +1,73 @@
 # Computational Metallurgy Portfolio
 
-Twelve independent case studies that apply machine learning, modern Fortran
-solvers, CALPHAD, phase-field and CFD methods to real industrial metallurgy
-problems. Each repository is self-contained: it states the engineering
-question, the open data, the method, the evidence behind every number and the
-limits of the claim.
+An open-source, verification-driven engineering portfolio applying **machine learning, modern Fortran numerical solvers, CALPHAD thermodynamics, phase-field modeling, and multiphase CFD** to practical industrial metallurgy challenges.
 
-**No plant or proprietary data are used.** Reported plant numbers are quoted
-from published literature and are clearly labelled as external context, never
-as independently reproduced results. All artefacts are written in English.
+---
 
-## Cases
+## What This Project Is For
 
-| Case | Repository | Engineering question | Main method |
-|---|---|---|---|
-| C01 | [reproducible-steel-models](https://github.com/ahmadishamulayadyakmal/reproducible-steel-models) | Can published steel-property model scores be reproduced and trusted? | Deterministic ML baselines, nested cross-validation, provenance, V&V |
-| C02 | [steel-data-quality-gate](https://github.com/ahmadishamulayadyakmal/steel-data-quality-gate) | What happens when inspection data has inconsistent units, duplicates and label noise? | Schema contracts, unit normalisation, leakage detection |
-| C03 | [verified-cast-solidification](https://github.com/ahmadishamulayadyakmal/verified-cast-solidification) | Is a solidification solver verified against analytical and benchmark cases? | Modern Fortran FVM, enthalpy–porosity method, GCI |
-| C04 | [alloy-screening-benchmark](https://github.com/ahmadishamulayadyakmal/alloy-screening-benchmark) | How should candidate compositions be ranked before a trial heat? | MatBench folds, matminer features, uncertainty estimates |
-| C05 | [steelmaking-soft-sensors](https://github.com/ahmadishamulayadyakmal/steelmaking-soft-sensors) | Can endpoint and fatigue properties be predicted without online measurements? | Time-aware ML, thermodynamic features, conformal prediction |
-| C06 | [steel-defect-segmentation](https://github.com/ahmadishamulayadyakmal/steel-defect-segmentation) | How reliably can surface defects be segmented from open image data? | Computer vision, open NEU-DET / Severstal data |
-| C07 | [casting-segregation-cfd](https://github.com/ahmadishamulayadyakmal/casting-segregation-cfd) | Where does macrosegregation form in a cast strand or ingot? | Multiphase CFD, solute transport, particle tracking |
-| C08 | [phase-field-grain-growth](https://github.com/ahmadishamulayadyakmal/phase-field-grain-growth) | How does grain microstructure evolve under a given thermal history? | Phase-field modelling, PRISMS-PF-style formulation |
-| C09 | [lpbf-keyhole-digital-twin](https://github.com/ahmadishamulayadyakmal/lpbf-keyhole-digital-twin) | When does laser powder-bed fusion transition to keyhole mode? | Melt-pool modelling, AM-Bench comparisons |
-| C10 | [quench-distortion-optimizer](https://github.com/ahmadishamulayadyakmal/quench-distortion-optimizer) | Which quench schedule minimises distortion without cracking? | Inverse design, JMAK / martensite kinetics, optimisation |
-| C11 | [hydrogen-fatigue-icme](https://github.com/ahmadishamulayadyakmal/hydrogen-fatigue-icme) | How do composition and processing affect hydrogen-assisted fatigue? | ICME chain, public fatigue data, ML surrogate |
-| C12 | [metallurgy-evidence-audit](https://github.com/ahmadishamulayadyakmal/metallurgy-evidence-audit) | Which numbers in a metallurgy portfolio are reproduced, external or unsafe to claim? | Evidence audit, BibTeX, clean-checkout reproduction |
+Modern steelmaking and alloy design rely on predictive models across multiple length scales—from alloy composition and solidification physics to surface defect inspection and heat-treatment optimization. In practice, however, industrial and academic models often suffer from **unreproducible pipelines, unverified physics solvers, data leakage, and unquantified uncertainty**.
 
-C01 is the worked end-to-end example, with reproduced scores, figures,
-provenance manifests and a documented claim boundary. The other repositories
-are published case specifications with their evidence policy and technical
-scaffold; results are added there as each study is completed.
+This portfolio addresses that gap through **12 self-contained, open-data engineering case studies** organized along the Integrated Computational Materials Engineering (ICME) workflow:
 
-## How to read a case
+1. **Reproducibility & Data Governance (C01–C02):** Deterministic ML pipelines, SHA-256 data provenance, leakage-safe nested cross-validation, and schema/unit quality gates.
+2. **Numerical Physics Solvers (C03, C07–C09):** Verified Fortran solidification solvers, macrosegregation CFD, phase-field grain growth, and LPBF melt-pool modeling.
+3. **Materials Informatics & Computer Vision (C04–C06):** Alloy composition screening, steelmaking soft sensors with uncertainty quantification, and automated surface defect segmentation.
+4. **Inverse Design, ICME & Portfolio Audit (C10–C12):** Quench-distortion optimization, hydrogen-assisted fatigue ICME chains, and full cross-repository evidence auditing.
 
-Every case README follows the same structure: industrial problem, data policy,
-tool chain, journal references with DOI links, validation and claims, and
-limitations. A number is either reproduced from open data with provenance and
-an error estimate, or labelled as external literature.
+> **Open-Data & Scientific Integrity Policy:** No proprietary or plant data are stored or used in this portfolio. Every reported number is either **independently computed from pinned open datasets** with full provenance and uncertainty estimates, or **explicitly labelled as external literature** with DOI citations.
 
-## Reproduction
+---
 
-Start with `README.md` and `docs/index.md` inside a case repository. Where a
-case has an executable implementation, its environment, test and figure
-regeneration commands are documented in that repository's README and
-`CONTRIBUTING.md`.
+## Case Studies Overview
+
+| Case | Repository | Status | Engineering Question | Core Methods |
+|---|---|---|---|---|
+| **C01** | [**reproducible-steel-models**](https://github.com/ahmadishamulayadyakmal/reproducible-steel-models) | **Completed** | Can published steel-property ML scores be reproduced and trusted? | Nested-CV ExtraTrees, cross-conformal 90% intervals, SHA-256 provenance, cross-OS CI |
+| **C02** | [steel-data-quality-gate](https://github.com/ahmadishamulayadyakmal/steel-data-quality-gate) | Planned | How do inconsistent units, duplicates, and label noise degrade mill QA classifiers? | Schema contracts (`pandera`), unit normalization (`pint`), leakage detection |
+| **C03** | [verified-cast-solidification](https://github.com/ahmadishamulayadyakmal/verified-cast-solidification) | Planned | Is a solidification solver verified against analytical and benchmark solutions? | Modern Fortran FVM, enthalpy–porosity method, Grid Convergence Index (GCI) |
+| **C04** | [alloy-screening-benchmark](https://github.com/ahmadishamulayadyakmal/alloy-screening-benchmark) | Planned | How should candidate alloy compositions be ranked before a trial heat? | Official MatBench folds, composition descriptors, uncertainty quantification |
+| **C05** | [steelmaking-soft-sensors](https://github.com/ahmadishamulayadyakmal/steelmaking-soft-sensors) | Planned | Can endpoint and fatigue properties be predicted without online sensors? | Time-aware ML, thermodynamic features, conformal prediction |
+| **C06** | [steel-defect-segmentation](https://github.com/ahmadishamulayadyakmal/steel-defect-segmentation) | Planned | How reliably can surface defects be segmented from open mill imagery? | Computer vision segmentation on open NEU-DET / Severstal datasets |
+| **C07** | [casting-segregation-cfd](https://github.com/ahmadishamulayadyakmal/casting-segregation-cfd) | Planned | Where does macrosegregation form in a cast strand or ingot? | Multiphase CFD, solute transport, solidification benchmarks |
+| **C08** | [phase-field-grain-growth](https://github.com/ahmadishamulayadyakmal/phase-field-grain-growth) | Planned | How does grain microstructure evolve under a specified thermal history? | Phase-field modeling, grain-growth kinetics verification |
+| **C09** | [lpbf-keyhole-digital-twin](https://github.com/ahmadishamulayadyakmal/lpbf-keyhole-digital-twin) | Planned | When does laser powder-bed fusion transition to keyhole melting mode? | Melt-pool thermal modeling, NIST AM-Bench comparisons |
+| **C10** | [quench-distortion-optimizer](https://github.com/ahmadishamulayadyakmal/quench-distortion-optimizer) | Planned | Which quench schedule minimizes distortion without cracking? | Inverse design, JMAK / martensite kinetics, multi-objective optimization |
+| **C11** | [hydrogen-fatigue-icme](https://github.com/ahmadishamulayadyakmal/hydrogen-fatigue-icme) | Planned | How do alloy composition and processing govern hydrogen-assisted fatigue? | Multiscale ICME chain, public fatigue datasets, ML surrogate |
+| **C12** | [metallurgy-evidence-audit](https://github.com/ahmadishamulayadyakmal/metallurgy-evidence-audit) | Planned | Which portfolio metrics are independently reproduced vs. external literature? | Cross-repo evidence audit, BibTeX verification, clean-checkout reproduction |
+
+---
+
+## Featured Completed Case: C01 (`reproducible-steel-models`)
+
+Case 01 is a complete, end-to-end reference implementation demonstrating the verification standard used across the portfolio:
+
+- **UCI Steel Plates Faults (5 stratified seeds):** Nested-CV ExtraTrees reaches **0.7486 ± 0.0072** exact-match accuracy and **0.8114 ± 0.0164** macro F1 (+5.50 pp accuracy over fixed ExtraTrees).
+- **MatBench `matbench_steels` (5 official folds):** Nested-CV ExtraTrees reaches **77.69 ± 7.21 MPa MAE** and **$R^2 = 0.8581 \pm 0.0398$**, clearing the adoption gate ($\ge 50\%$ MAE reduction vs. train-mean on every fold and mean $R^2 \ge 0.70$).
+- **Uncertainty Quantification:** 90% cross-conformal prediction intervals calibrated strictly on training folds achieve **91.98% ± 3.04%** empirical coverage.
+- **Publication-Style Outputs:** Deterministic Springer-journal-style SVG figures (`Table 1` scorecard and `Fig. 1` 4-panel comparison) generated directly from committed `results/metrics.json`.
+
+### Quick Start (Reproduce Case 01)
+
+```bash
+git clone https://github.com/ahmadishamulayadyakmal/reproducible-steel-models.git
+cd reproducible-steel-models
+micromamba create -f environment.yml && micromamba activate metallurgy-portfolio
+python -m pip install --no-deps -e .
+python -m metalkit.cli report --metrics results/metrics.json
+python -m pytest
+```
+
+---
+
+## How Every Case Repository Is Structured
+
+Each case repository follows a consistent scientific software layout:
+- `README.md` — Engineering problem, open data policy, headline results, and claim boundaries.
+- `data/SOURCES.md` — Pinned open-dataset URLs, licences, and SHA-256 checksums.
+- `docs/results.md`, `docs/model_card.md`, `docs/vv_template.md` — Verification, validation, and model documentation.
+- `.github/workflows/ci.yml` — Automated cross-OS test suite (`ubuntu-latest` and `windows-latest`).
 
 ## License
 
-See [`LICENSE`](LICENSE).
+MIT License — see [`LICENSE`](LICENSE).

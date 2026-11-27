@@ -24,7 +24,7 @@ This portfolio addresses that gap through **12 self-contained, open-data enginee
 | Case | Repository | Status | Engineering Question | Core Methods |
 |---|---|---|---|---|
 | **C01** | [**reproducible-steel-models**](https://github.com/ahmadishamulayadyakmal/reproducible-steel-models) | **Completed** | Can published steel-property ML scores be reproduced and trusted? | Nested-CV ExtraTrees, cross-conformal 90% intervals, SHA-256 provenance, cross-OS CI |
-| **C02** | [steel-data-quality-gate](https://github.com/ahmadishamulayadyakmal/steel-data-quality-gate) | Planned | How do inconsistent units, duplicates, and label noise degrade mill QA classifiers? | Schema contracts (`pandera`), unit normalization (`pint`), leakage detection |
+| **C02** | [**steel-data-quality-gate**](https://github.com/ahmadishamulayadyakmal/steel-data-quality-gate) | **Completed** | How do inconsistent units, duplicates, and label noise degrade mill QA classifiers? | 64-rule `pandera` data lake (`37,293` rows), `pint` normalization, Confident Learning |
 | **C03** | [verified-cast-solidification](https://github.com/ahmadishamulayadyakmal/verified-cast-solidification) | Planned | Is a solidification solver verified against analytical and benchmark solutions? | Modern Fortran FVM, enthalpy–porosity method, Grid Convergence Index (GCI) |
 | **C04** | [alloy-screening-benchmark](https://github.com/ahmadishamulayadyakmal/alloy-screening-benchmark) | Planned | How should candidate alloy compositions be ranked before a trial heat? | Official MatBench folds, composition descriptors, uncertainty quantification |
 | **C05** | [steelmaking-soft-sensors](https://github.com/ahmadishamulayadyakmal/steelmaking-soft-sensors) | Planned | Can endpoint and fatigue properties be predicted without online sensors? | Time-aware ML, thermodynamic features, conformal prediction |
@@ -57,6 +57,16 @@ python -m pip install --no-deps -e .
 python -m metalkit.cli report --metrics results/metrics.json
 python -m pytest
 ```
+
+---
+
+## Featured Completed Case: C02 (`steel-data-quality-gate`)
+
+Case 02 implements `steelgate` (`v0.7.0`), a multi-database, schema-enforced data quality gate governing **37,293 real records** across three open metallurgy databases (`D01`, `D04`, `D09`) with **64 Pandera & physics rules**:
+
+- **Real Raw-Data Audits (`D01`, `D04`, `D09`):** `D01` (`1,941` plates, 38 rules) detects 2 real luminosity anomalies (`rows 518 & 591`); `D04` (`312` MatBench alloys, 12 rules) detects 6 raw formula-sum deviations (`M12`); `D09` (`35,040` 15-min plant energy rows, 14 rules) verifies 100% AC power-factor conservation (`<= 0.005%`) and flags out-of-order `00:00` timestamps.
+- **`pint` Multi-Unit & $\Sigma = 100\%$ Alloy Verification:** 13 round-trips (length, stress, temperature, energy) and 4 steel `wt% <-> at%` stoichiometry checks pass within `1.71e-13` absolute error.
+- **Multi-Database Before/After Recovery & Leakage Audits:** On `D01`, the 5-stage gate (`Pint` + repair/38 rules + dedup + Confident Learning + `ET+HGB` ensemble) improves accuracy from `0.7474` (uncleaned ET) to **`0.7856 ± 0.0110`** (**+3.82 pp**) with `0/5` seeds leakage and exposes a **+5.32 pp** R09 mill-campaign CV inflation gap. On `D04` (5 official MatBench folds), MAE drops from `452.20` to **`82.14 ± 10.16 MPa`** (**-81.8%**); on `D09` (chronological 80/20), MAE drops from `2,875.59` to **`5.10 kWh`** (**-99.8%**).
 
 ---
 

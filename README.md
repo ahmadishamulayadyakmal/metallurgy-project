@@ -1,6 +1,6 @@
-# Computational Metallurgy Portfolio
+# Computational Metallurgy Case Studies
 
-An open-source, verification-driven engineering portfolio applying **machine learning, modern Fortran numerical solvers, CALPHAD thermodynamics, phase-field modeling, and multiphase CFD** to practical industrial metallurgy challenges.
+An open-source, verification-driven engineering project applying **machine learning, modern Fortran numerical solvers, CALPHAD thermodynamics, phase-field modeling, and multiphase CFD** to practical industrial metallurgy challenges.
 
 ---
 
@@ -8,14 +8,14 @@ An open-source, verification-driven engineering portfolio applying **machine lea
 
 Modern steelmaking and alloy design rely on predictive models across multiple length scales—from alloy composition and solidification physics to surface defect inspection and heat-treatment optimization. In practice, however, industrial and academic models often suffer from **unreproducible pipelines, unverified physics solvers, data leakage, and unquantified uncertainty**.
 
-This portfolio addresses that gap through **12 self-contained, open-data engineering case studies** organized along the Integrated Computational Materials Engineering (ICME) workflow:
+This project addresses that gap through **12 self-contained, open-data engineering case studies** organized along the Integrated Computational Materials Engineering (ICME) workflow:
 
 1. **Reproducibility & Data Governance (C01–C02):** Deterministic ML pipelines, SHA-256 data provenance, leakage-safe nested cross-validation, and schema/unit quality gates.
 2. **Numerical Physics Solvers (C03, C07–C09):** Verified Fortran solidification solvers, macrosegregation CFD, phase-field grain growth, and LPBF melt-pool modeling.
 3. **Materials Informatics & Computer Vision (C04–C06):** Alloy composition screening, steelmaking soft sensors with uncertainty quantification, and automated surface defect segmentation.
-4. **Inverse Design, ICME & Portfolio Audit (C10–C12):** Quench-distortion optimization, hydrogen-assisted fatigue ICME chains, and full cross-repository evidence auditing.
+4. **Inverse Design, ICME & Evidence Audit (C10–C12):** Quench-distortion optimization, hydrogen-assisted fatigue ICME chains, and full cross-repository evidence auditing.
 
-> **Open-Data & Scientific Integrity Policy:** No proprietary or plant data are stored or used in this portfolio. Every reported number is either **independently computed from pinned open datasets** with full provenance and uncertainty estimates, or **explicitly labelled as external literature** with DOI citations.
+> **Open-Data & Scientific Integrity Policy:** No proprietary or plant data are stored or used in this project. Every reported number is either **independently computed from pinned open datasets** with full provenance and uncertainty estimates, or **explicitly labelled as external literature** with DOI citations.
 
 ---
 
@@ -34,13 +34,13 @@ This portfolio addresses that gap through **12 self-contained, open-data enginee
 | **C09** | [lpbf-keyhole-digital-twin](https://github.com/ahmadishamulayadyakmal/lpbf-keyhole-digital-twin) | Planned | When does laser powder-bed fusion transition to keyhole melting mode? | Melt-pool thermal modeling, NIST AM-Bench comparisons |
 | **C10** | [quench-distortion-optimizer](https://github.com/ahmadishamulayadyakmal/quench-distortion-optimizer) | Planned | Which quench schedule minimizes distortion without cracking? | Inverse design, JMAK / martensite kinetics, multi-objective optimization |
 | **C11** | [hydrogen-fatigue-icme](https://github.com/ahmadishamulayadyakmal/hydrogen-fatigue-icme) | Planned | How do alloy composition and processing govern hydrogen-assisted fatigue? | Multiscale ICME chain, public fatigue datasets, ML surrogate |
-| **C12** | [metallurgy-evidence-audit](https://github.com/ahmadishamulayadyakmal/metallurgy-evidence-audit) | Planned | Which portfolio metrics are independently reproduced vs. external literature? | Cross-repo evidence audit, BibTeX verification, clean-checkout reproduction |
+| **C12** | [metallurgy-evidence-audit](https://github.com/ahmadishamulayadyakmal/metallurgy-evidence-audit) | Planned | Which case-study metrics are independently reproduced vs. external literature? | Cross-repo evidence audit, BibTeX verification, clean-checkout reproduction |
 
 ---
 
 ## Featured Completed Case: C01 (`reproducible-steel-models`)
 
-Case 01 is a complete, end-to-end reference implementation demonstrating the verification standard used across the portfolio:
+Case 01 is a complete, end-to-end reference implementation demonstrating the verification standard used across the case studies:
 
 - **UCI Steel Plates Faults (5 stratified seeds, 7-class mutually exclusive):** Soft-voting `ExtraTrees + GradientBoosting` ensemble reaches **0.8185 ± 0.0066** accuracy and **0.8319 ± 0.0119** macro F1 (+6.99 pp over multi-label Nested ExtraTrees).
 - **MatBench `matbench_steels` (5 official folds):** Inner-CV Hybrid Composition + Metallurgical-Descriptor ExtraTrees reaches **77.47 ± 7.46 MPa MAE** and **$R^2 = 0.8588 \pm 0.0404$**, clearing the adoption gate ($\ge 50\%$ MAE reduction vs. train-mean on every fold and mean $R^2 \ge 0.70$).

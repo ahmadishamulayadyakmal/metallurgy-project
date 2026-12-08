@@ -25,16 +25,16 @@ This project addresses that gap through **12 self-contained, open-data engineeri
 |---|---|---|---|---|
 | **C01** | [**reproducible-steel-models**](https://github.com/ahmadishamulayadyakmal/reproducible-steel-models) | **Completed** | Can published steel-property ML scores be reproduced and trusted? | Nested-CV ExtraTrees, cross-conformal 90% intervals, SHA-256 provenance, cross-OS CI |
 | **C02** | [**steel-data-quality-gate**](https://github.com/ahmadishamulayadyakmal/steel-data-quality-gate) | **Completed** | How do inconsistent units, duplicates, and label noise degrade mill QA classifiers? | 64-rule `pandera` data lake (`37,293` rows), `pint` normalization, Confident Learning |
-| **C03** | [verified-cast-solidification](https://github.com/ahmadishamulayadyakmal/verified-cast-solidification) | Planned | Is a solidification solver verified against analytical and benchmark solutions? | Modern Fortran FVM, enthalpy–porosity method, Grid Convergence Index (GCI) |
-| **C04** | [alloy-screening-benchmark](https://github.com/ahmadishamulayadyakmal/alloy-screening-benchmark) | Planned | How should candidate alloy compositions be ranked before a trial heat? | Official MatBench folds, composition descriptors, uncertainty quantification |
-| **C05** | [steelmaking-soft-sensors](https://github.com/ahmadishamulayadyakmal/steelmaking-soft-sensors) | Planned | Can endpoint and fatigue properties be predicted without online sensors? | Time-aware ML, thermodynamic features, conformal prediction |
-| **C06** | [steel-defect-segmentation](https://github.com/ahmadishamulayadyakmal/steel-defect-segmentation) | Planned | How reliably can surface defects be segmented from open mill imagery? | Computer vision segmentation on open NEU-DET / Severstal datasets |
-| **C07** | [casting-segregation-cfd](https://github.com/ahmadishamulayadyakmal/casting-segregation-cfd) | Planned | Where does macrosegregation form in a cast strand or ingot? | Multiphase CFD, solute transport, solidification benchmarks |
-| **C08** | [phase-field-grain-growth](https://github.com/ahmadishamulayadyakmal/phase-field-grain-growth) | Planned | How does grain microstructure evolve under a specified thermal history? | Phase-field modeling, grain-growth kinetics verification |
-| **C09** | [lpbf-keyhole-digital-twin](https://github.com/ahmadishamulayadyakmal/lpbf-keyhole-digital-twin) | Planned | When does laser powder-bed fusion transition to keyhole melting mode? | Melt-pool thermal modeling, NIST AM-Bench comparisons |
-| **C10** | [quench-distortion-optimizer](https://github.com/ahmadishamulayadyakmal/quench-distortion-optimizer) | Planned | Which quench schedule minimizes distortion without cracking? | Inverse design, JMAK / martensite kinetics, multi-objective optimization |
-| **C11** | [hydrogen-fatigue-icme](https://github.com/ahmadishamulayadyakmal/hydrogen-fatigue-icme) | Planned | How do alloy composition and processing govern hydrogen-assisted fatigue? | Multiscale ICME chain, public fatigue datasets, ML surrogate |
-| **C12** | [metallurgy-evidence-audit](https://github.com/ahmadishamulayadyakmal/metallurgy-evidence-audit) | Planned | Which case-study metrics are independently reproduced vs. external literature? | Cross-repo evidence audit, BibTeX verification, clean-checkout reproduction |
+| **C03** | [verified-cast-solidification](https://github.com/ahmadishamulayadyakmal/verified-cast-solidification) | **Implemented** | Is a solidification solver verified against analytical and benchmark solutions? | Modern Fortran FVM, enthalpy–porosity method, Grid Convergence Index (GCI) |
+| **C04** | [alloy-screening-benchmark](https://github.com/ahmadishamulayadyakmal/alloy-screening-benchmark) | **Implemented** | How should candidate alloy compositions be ranked before a trial heat? | Official MatBench folds, composition descriptors, uncertainty quantification |
+| **C05** | [steelmaking-soft-sensors](https://github.com/ahmadishamulayadyakmal/steelmaking-soft-sensors) | **Implemented** | Can endpoint and fatigue properties be predicted without online sensors? | Time-aware ML, thermodynamic features, conformal prediction |
+| **C06** | [steel-defect-segmentation](https://github.com/ahmadishamulayadyakmal/steel-defect-segmentation) | **Implemented** | How reliably can surface defects be segmented from open mill imagery? | Computer vision segmentation on open NEU-DET / Severstal datasets |
+| **C07** | [casting-segregation-cfd](https://github.com/ahmadishamulayadyakmal/casting-segregation-cfd) | **Implemented** | Where does macrosegregation form in a cast strand or ingot? | Multiphase CFD, solute transport, solidification benchmarks |
+| **C08** | [phase-field-grain-growth](https://github.com/ahmadishamulayadyakmal/phase-field-grain-growth) | **Implemented** | How does grain microstructure evolve under a specified thermal history? | Phase-field modeling, grain-growth kinetics verification |
+| **C09** | [lpbf-keyhole-digital-twin](https://github.com/ahmadishamulayadyakmal/lpbf-keyhole-digital-twin) | **Implemented** | Which VED process window rejects porous LPBF builds, and does a complex model beat a one-parameter rule? | Measured AlNiCo 8 porosity, grouped holdouts, Rosenthal PDE check |
+| **C10** | [quench-distortion-optimizer](https://github.com/ahmadishamulayadyakmal/quench-distortion-optimizer) | **Implemented** | Which quench schedule minimizes distortion without cracking? | Inverse design, JMAK / martensite kinetics, multi-objective optimization |
+| **C11** | [hydrogen-fatigue-icme](https://github.com/ahmadishamulayadyakmal/hydrogen-fatigue-icme) | **Implemented** | How do alloy composition and processing govern hydrogen-assisted fatigue? | Multiscale ICME chain, public fatigue datasets, ML surrogate |
+| **C12** | [metallurgy-evidence-audit](https://github.com/ahmadishamulayadyakmal/metallurgy-evidence-audit) | **Implemented** | Which case-study metrics are independently reproduced vs. external literature? | Cross-repo evidence audit, BibTeX verification, clean-checkout reproduction |
 
 ---
 
@@ -76,7 +76,7 @@ Each case repository follows a consistent scientific software layout:
 - `README.md` — Engineering problem, open data policy, headline results, and claim boundaries.
 - `data/SOURCES.md` — Pinned open-dataset URLs, licences, and SHA-256 checksums.
 - `docs/results.md`, `docs/model_card.md`, `docs/vv_template.md` — Verification, validation, and model documentation.
-- `.github/workflows/ci.yml` — Automated cross-OS test suite (`ubuntu-latest` and `windows-latest`).
+- `.github/workflows/ci.yml` — Automated test suite on `ubuntu-latest` (Python 3.11); Windows is not currently covered.
 
 ## License
 

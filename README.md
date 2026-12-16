@@ -1,3 +1,5 @@
+> **Archived. Replaced by the portfolio at https://github.com/ahmadishamulayadyakmal.**
+
 # Computational Metallurgy Case Studies
 
 An open-source, verification-driven engineering project applying **machine learning, modern Fortran numerical solvers, CALPHAD thermodynamics, phase-field modeling, and multiphase CFD** to practical industrial metallurgy challenges.
